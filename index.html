@@ -1,0 +1,2971 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultative Selling Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132240;
+    --navy-light: #1e3a5f;
+    --gold: #c9973a;
+    --gold-light: #e8b860;
+    --gold-pale: #f5e6c8;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --slate: #64748b;
+    --slate-light: #94a3b8;
+    --success: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --text-main: #1a2744;
+    --text-soft: #4a5568;
+    --border: #e2e8f0;
+    --shadow: 0 4px 24px rgba(10,22,40,0.10);
+    --shadow-lg: 0 12px 48px rgba(10,22,40,0.18);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  /* ─── SCREENS ─────────────────────────────────────────────── */
+  .screen { display:none; min-height:100vh; }
+  .screen.active { display:block; }
+
+  /* ─── AUTH SCREENS ─────────────────────────────────────────── */
+  #auth-screen {
+    background: var(--navy);
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    min-height:100vh;
+  }
+  #auth-screen.active { display:grid; }
+
+  .auth-left {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+  }
+  .auth-left::before {
+    content:'';
+    position:absolute;
+    top:-80px; right:-80px;
+    width:400px; height:400px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(201,151,58,0.15) 0%, transparent 70%);
+  }
+  .auth-left::after {
+    content:'';
+    position:absolute;
+    bottom:-60px; left:-60px;
+    width:300px; height:300px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(201,151,58,0.10) 0%, transparent 70%);
+  }
+
+  .auth-brand { position:relative; z-index:2; }
+  .auth-brand .logo-mark {
+    display:inline-flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+  .logo-icon {
+    width:42px; height:42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px;
+  }
+  .logo-text {
+    font-family:'Playfair Display', serif;
+    font-size:16px; font-weight:700;
+    color: var(--white);
+    line-height:1.2;
+  }
+  .logo-text span { color:var(--gold-light); display:block; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-family:'DM Sans',sans-serif; font-weight:500; }
+
+  .auth-hero { position:relative; z-index:2; }
+  .auth-hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:46px; font-weight:900;
+    color:var(--white);
+    line-height:1.1;
+    margin-bottom:20px;
+  }
+  .auth-hero h1 em { color:var(--gold-light); font-style:normal; }
+  .auth-hero p {
+    color:rgba(255,255,255,0.65);
+    font-size:16px; line-height:1.7;
+    margin-bottom:32px;
+  }
+  .auth-stats {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  .auth-stat {
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:12px;
+    padding:16px;
+  }
+  .auth-stat .num {
+    font-family:'Playfair Display',serif;
+    font-size:28px; font-weight:700;
+    color:var(--gold-light);
+    display:block;
+  }
+  .auth-stat .lbl {
+    font-size:11px; color:rgba(255,255,255,0.55);
+    text-transform:uppercase; letter-spacing:1px;
+    margin-top:4px; display:block;
+  }
+
+  .auth-right {
+    background:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    padding:60px 50px;
+  }
+  .auth-form-wrap { width:100%; max-width:400px; }
+  .auth-form-wrap h2 {
+    font-family:'Playfair Display',serif;
+    font-size:30px; font-weight:700;
+    color:var(--navy);
+    margin-bottom:8px;
+  }
+  .auth-form-wrap .sub {
+    color:var(--slate); font-size:14px;
+    margin-bottom:36px;
+  }
+  .form-group { margin-bottom:18px; }
+  .form-group label {
+    display:block;
+    font-size:13px; font-weight:600;
+    color:var(--text-main);
+    margin-bottom:6px;
+    letter-spacing:0.3px;
+  }
+  .form-group input, .form-group select {
+    width:100%; padding:12px 16px;
+    border:1.5px solid var(--border);
+    border-radius:8px;
+    font-family:'DM Sans',sans-serif;
+    font-size:14px; color:var(--text-main);
+    background:var(--cream);
+    transition:border-color 0.2s, box-shadow 0.2s;
+    outline:none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,151,58,0.12);
+    background:var(--white);
+  }
+  .btn-primary {
+    width:100%; padding:14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color:var(--navy);
+    font-family:'DM Sans',sans-serif;
+    font-size:15px; font-weight:700;
+    border:none; border-radius:8px;
+    cursor:pointer;
+    transition:transform 0.15s, box-shadow 0.15s;
+    letter-spacing:0.3px;
+  }
+  .btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(201,151,58,0.35); }
+  .auth-switch {
+    text-align:center; margin-top:20px;
+    font-size:13px; color:var(--slate);
+  }
+  .auth-switch a { color:var(--gold); font-weight:600; cursor:pointer; text-decoration:none; }
+  .auth-switch a:hover { text-decoration:underline; }
+
+  /* ─── MAIN APP ────────────────────────────────────────────── */
+  #app-screen { display:none; }
+  #app-screen.active { display:flex; flex-direction:column; }
+
+  /* ─── TOP NAV ─────────────────────────────────────────────── */
+  .topnav {
+    background:var(--navy);
+    padding:0 40px;
+    display:flex; align-items:center;
+    height:64px;
+    box-shadow:0 2px 16px rgba(0,0,0,0.2);
+    position:sticky; top:0; z-index:100;
+  }
+  .nav-brand {
+    display:flex; align-items:center; gap:10px;
+    font-family:'Playfair Display',serif;
+    color:var(--white); font-size:16px; font-weight:700;
+    flex-shrink:0;
+  }
+  .nav-logo {
+    width:34px; height:34px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px;
+  }
+  .nav-links {
+    display:flex; align-items:center; gap:4px;
+    margin-left:36px; flex:1;
+  }
+  .nav-link {
+    padding:8px 14px;
+    color:rgba(255,255,255,0.65);
+    font-size:13px; font-weight:500;
+    border-radius:6px; cursor:pointer;
+    transition:color 0.2s, background 0.2s;
+    white-space:nowrap;
+  }
+  .nav-link:hover { color:var(--white); background:rgba(255,255,255,0.08); }
+  .nav-link.active { color:var(--gold-light); background:rgba(201,151,58,0.12); }
+  .nav-right {
+    display:flex; align-items:center; gap:12px; margin-left:auto;
+  }
+  .nav-avatar {
+    width:36px; height:36px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:14px; color:var(--navy);
+    cursor:pointer;
+  }
+  .nav-user-name { color:rgba(255,255,255,0.8); font-size:13px; font-weight:500; }
+  .btn-logout {
+    padding:6px 14px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.2);
+    color:rgba(255,255,255,0.65);
+    border-radius:6px; font-size:12px; font-weight:500;
+    cursor:pointer; font-family:'DM Sans',sans-serif;
+    transition:all 0.2s;
+  }
+  .btn-logout:hover { border-color:rgba(255,255,255,0.5); color:var(--white); }
+
+  /* ─── PAGE CONTENT ────────────────────────────────────────── */
+  .page { display:none; }
+  .page.active { display:block; }
+
+  /* ─── DASHBOARD ────────────────────────────────────────────── */
+  #page-dashboard {
+    padding:40px;
+    max-width:1280px; margin:0 auto;
+  }
+  .dash-welcome {
+    margin-bottom:36px;
+  }
+  .dash-welcome h1 {
+    font-family:'Playfair Display',serif;
+    font-size:34px; font-weight:700;
+    color:var(--navy); margin-bottom:6px;
+  }
+  .dash-welcome h1 span { color:var(--gold); }
+  .dash-welcome p { color:var(--slate); font-size:15px; }
+
+  .dash-stats {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+    margin-bottom:36px;
+  }
+  .stat-card {
+    background:var(--white);
+    border-radius:14px;
+    padding:24px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+    position:relative;
+    overflow:hidden;
+  }
+  .stat-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  }
+  .stat-label { font-size:12px; font-weight:600; color:var(--slate); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px; }
+  .stat-value {
+    font-family:'Playfair Display',serif;
+    font-size:36px; font-weight:700; color:var(--navy);
+    line-height:1;
+  }
+  .stat-sub { font-size:12px; color:var(--slate-light); margin-top:6px; }
+  .stat-icon { position:absolute; top:20px; right:20px; font-size:28px; opacity:0.15; }
+
+  .dash-grid {
+    display:grid; grid-template-columns:1fr 380px; gap:28px;
+  }
+
+  /* Continue Learning */
+  .continue-section h2 {
+    font-family:'Playfair Display',serif;
+    font-size:22px; font-weight:700; color:var(--navy);
+    margin-bottom:18px;
+  }
+  .module-card {
+    background:var(--white);
+    border-radius:14px;
+    border:1px solid var(--border);
+    overflow:hidden;
+    margin-bottom:16px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .module-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+  .module-card-inner { display:flex; }
+  .module-color-bar { width:6px; flex-shrink:0; }
+  .module-card-body { padding:20px 22px; flex:1; }
+  .module-meta {
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:8px;
+  }
+  .module-tag {
+    font-size:10px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1px;
+    padding:3px 8px; border-radius:4px;
+  }
+  .module-num { font-size:12px; color:var(--slate-light); }
+  .module-card h3 { font-size:16px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .module-card p { font-size:13px; color:var(--slate); line-height:1.5; margin-bottom:14px; }
+  .progress-bar-wrap { background:var(--border); border-radius:4px; height:6px; margin-bottom:8px; }
+  .progress-bar-fill { height:100%; border-radius:4px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); transition:width 0.5s; }
+  .progress-info { display:flex; justify-content:space-between; font-size:11px; color:var(--slate-light); }
+  .module-card-actions {
+    display:flex; align-items:center; gap:10px; padding:14px 22px;
+    background:var(--cream);
+    border-top:1px solid var(--border);
+  }
+  .btn-sm {
+    padding:7px 16px;
+    border-radius:6px;
+    font-size:12px; font-weight:600;
+    cursor:pointer; border:none;
+    font-family:'DM Sans',sans-serif;
+    transition:all 0.15s;
+  }
+  .btn-sm.primary { background:var(--gold); color:var(--navy); }
+  .btn-sm.primary:hover { background:var(--gold-light); }
+  .btn-sm.ghost { background:transparent; color:var(--slate); border:1px solid var(--border); }
+  .btn-sm.ghost:hover { background:var(--cream); border-color:var(--slate-light); }
+  .lesson-count { font-size:12px; color:var(--slate-light); margin-left:auto; }
+
+  /* Sidebar */
+  .dash-sidebar {}
+  .sidebar-card {
+    background:var(--white);
+    border-radius:14px;
+    border:1px solid var(--border);
+    padding:24px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+  }
+  .sidebar-card h3 {
+    font-family:'Playfair Display',serif;
+    font-size:16px; font-weight:700; color:var(--navy);
+    margin-bottom:16px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--border);
+  }
+  .achievement-item {
+    display:flex; align-items:center; gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .achievement-item:last-child { border-bottom:none; }
+  .ach-icon { font-size:24px; flex-shrink:0; }
+  .ach-name { font-size:13px; font-weight:600; color:var(--navy); }
+  .ach-sub { font-size:11px; color:var(--slate-light); }
+  .ach-badge {
+    margin-left:auto;
+    width:24px; height:24px;
+    background:var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:700; color:var(--navy);
+  }
+  .leaderboard-item {
+    display:flex; align-items:center; gap:12px;
+    padding:9px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .leaderboard-item:last-child { border-bottom:none; }
+  .lb-rank {
+    width:24px; height:24px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; flex-shrink:0;
+  }
+  .lb-rank.gold { background:var(--gold); color:var(--navy); }
+  .lb-rank.silver { background:#c0c0c0; color:#333; }
+  .lb-rank.bronze { background:#cd7f32; color:white; }
+  .lb-rank.other { background:var(--border); color:var(--slate); }
+  .lb-name { font-size:13px; font-weight:500; color:var(--navy); }
+  .lb-score { margin-left:auto; font-size:13px; font-weight:700; color:var(--gold); font-family:'DM Mono',monospace; }
+
+  /* ─── CURRICULUM PAGE ─────────────────────────────────────── */
+  #page-curriculum { padding:40px; max-width:1280px; margin:0 auto; }
+  .page-header { margin-bottom:36px; }
+  .page-header h1 {
+    font-family:'Playfair Display',serif;
+    font-size:32px; font-weight:700; color:var(--navy);
+    margin-bottom:8px;
+  }
+  .page-header p { color:var(--slate); font-size:15px; max-width:600px; }
+
+  .curriculum-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .cur-module-card {
+    background:var(--white);
+    border-radius:16px;
+    border:1px solid var(--border);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .cur-module-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+  .cur-card-header {
+    padding:28px 28px 20px;
+    position:relative;
+  }
+  .cur-mod-num {
+    font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1.5px;
+    opacity:0.7; margin-bottom:10px; display:block;
+  }
+  .cur-mod-icon { font-size:32px; margin-bottom:12px; display:block; }
+  .cur-card-header h3 {
+    font-family:'Playfair Display',serif;
+    font-size:19px; font-weight:700;
+    color:var(--navy); margin-bottom:8px;
+  }
+  .cur-card-header p { font-size:13px; color:var(--slate); line-height:1.6; }
+  .cur-card-footer {
+    padding:16px 28px;
+    background:var(--cream);
+    border-top:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .cur-lessons { font-size:12px; color:var(--slate); }
+  .cur-lessons strong { color:var(--navy); }
+  .cur-status {
+    font-size:11px; font-weight:700;
+    padding:4px 10px; border-radius:20px;
+  }
+  .status-locked { background:#f1f5f9; color:var(--slate); }
+  .status-progress { background:rgba(201,151,58,0.12); color:var(--gold); }
+  .status-done { background:rgba(16,185,129,0.12); color:var(--success); }
+
+  /* ─── LESSON VIEWER ────────────────────────────────────────── */
+  #page-lesson { display:none; }
+  #page-lesson.active {
+    display:grid;
+    grid-template-columns:300px 1fr;
+    min-height:calc(100vh - 64px);
+  }
+  .lesson-sidebar {
+    background:var(--navy-mid);
+    padding:24px 0;
+    overflow-y:auto;
+    max-height:calc(100vh - 64px);
+    position:sticky; top:64px;
+  }
+  .lesson-sidebar-header {
+    padding:0 24px 20px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    margin-bottom:16px;
+  }
+  .lesson-sidebar-header .back-btn {
+    display:flex; align-items:center; gap:6px;
+    color:rgba(255,255,255,0.5);
+    font-size:12px; cursor:pointer;
+    margin-bottom:14px;
+  }
+  .lesson-sidebar-header .back-btn:hover { color:rgba(255,255,255,0.8); }
+  .lesson-sidebar-header h3 {
+    font-family:'Playfair Display',serif;
+    font-size:15px; color:var(--white);
+    line-height:1.4;
+  }
+  .lesson-sidebar-header .mod-progress {
+    margin-top:10px;
+    background:rgba(255,255,255,0.10); border-radius:4px; height:4px;
+  }
+  .lesson-sidebar-header .mod-progress-fill {
+    height:100%; border-radius:4px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    transition:width 0.4s;
+  }
+  .lesson-list-item {
+    display:flex; align-items:center; gap:10px;
+    padding:11px 24px;
+    cursor:pointer;
+    transition:background 0.15s;
+    border-left:3px solid transparent;
+  }
+  .lesson-list-item:hover { background:rgba(255,255,255,0.05); }
+  .lesson-list-item.active {
+    background:rgba(201,151,58,0.12);
+    border-left-color:var(--gold);
+  }
+  .lesson-list-item.done .ll-num { background:var(--success); }
+  .ll-num {
+    width:22px; height:22px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700; color:var(--white);
+    flex-shrink:0;
+  }
+  .ll-title { font-size:12px; color:rgba(255,255,255,0.7); line-height:1.4; }
+  .lesson-list-item.active .ll-title { color:var(--gold-light); font-weight:500; }
+  .ll-type {
+    margin-left:auto;
+    font-size:9px; text-transform:uppercase; letter-spacing:0.8px;
+    color:rgba(255,255,255,0.3);
+  }
+
+  .lesson-main {
+    padding:48px 56px;
+    max-width:900px;
+    overflow-y:auto;
+  }
+  .lesson-breadcrumb {
+    font-size:12px; color:var(--slate-light);
+    margin-bottom:24px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .lesson-breadcrumb span { color:var(--slate); }
+  .lesson-type-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1px;
+    margin-bottom:16px;
+  }
+  .lesson-type-badge.concept { background:rgba(99,102,241,0.1); color:#6366f1; }
+  .lesson-type-badge.exercise { background:rgba(201,151,58,0.12); color:var(--gold); }
+  .lesson-type-badge.quiz { background:rgba(16,185,129,0.12); color:var(--success); }
+  .lesson-type-badge.video { background:rgba(239,68,68,0.1); color:var(--danger); }
+
+  .lesson-title {
+    font-family:'Playfair Display',serif;
+    font-size:34px; font-weight:700; color:var(--navy);
+    margin-bottom:12px; line-height:1.2;
+  }
+  .lesson-meta-row {
+    display:flex; align-items:center; gap:20px;
+    margin-bottom:32px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--border);
+  }
+  .lesson-meta-row span { font-size:12px; color:var(--slate-light); display:flex; align-items:center; gap:5px; }
+
+  .lesson-body h2 {
+    font-family:'Playfair Display',serif;
+    font-size:22px; font-weight:700; color:var(--navy);
+    margin:28px 0 12px;
+  }
+  .lesson-body h3 {
+    font-size:16px; font-weight:700; color:var(--navy);
+    margin:22px 0 10px;
+  }
+  .lesson-body p {
+    font-size:15px; color:var(--text-soft);
+    line-height:1.8; margin-bottom:16px;
+  }
+  .lesson-body ul, .lesson-body ol {
+    margin:0 0 16px 24px;
+  }
+  .lesson-body li {
+    font-size:15px; color:var(--text-soft);
+    line-height:1.7; margin-bottom:8px;
+  }
+
+  .callout {
+    border-radius:10px;
+    padding:20px 24px;
+    margin:20px 0;
+    border-left:4px solid;
+  }
+  .callout.key { background:rgba(201,151,58,0.07); border-color:var(--gold); }
+  .callout.tip { background:rgba(99,102,241,0.06); border-color:#6366f1; }
+  .callout.research { background:rgba(16,185,129,0.06); border-color:var(--success); }
+  .callout-label {
+    font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px;
+    margin-bottom:6px; display:block;
+  }
+  .callout.key .callout-label { color:var(--gold); }
+  .callout.tip .callout-label { color:#6366f1; }
+  .callout.research .callout-label { color:var(--success); }
+  .callout p { font-size:14px; color:var(--text-soft); margin-bottom:0; }
+
+  /* SPIN Question Types Table */
+  .spin-table { width:100%; border-collapse:collapse; margin:20px 0; border-radius:10px; overflow:hidden; box-shadow:var(--shadow); }
+  .spin-table th {
+    background:var(--navy); color:var(--white);
+    padding:12px 16px; font-size:12px; text-transform:uppercase; letter-spacing:0.8px;
+    text-align:left;
+  }
+  .spin-table td { padding:12px 16px; font-size:14px; border-bottom:1px solid var(--border); }
+  .spin-table tr:nth-child(even) td { background:var(--cream); }
+  .spin-table tr:last-child td { border-bottom:none; }
+
+  /* Exercises */
+  .exercise-card {
+    background:var(--white);
+    border:2px solid var(--gold);
+    border-radius:14px;
+    padding:28px;
+    margin:24px 0;
+  }
+  .exercise-card h3 {
+    font-family:'Playfair Display',serif;
+    font-size:18px; color:var(--navy);
+    margin-bottom:6px;
+  }
+  .exercise-card .ex-desc { font-size:14px; color:var(--slate); margin-bottom:20px; }
+  .exercise-step {
+    display:flex; gap:14px;
+    margin-bottom:16px;
+  }
+  .ex-step-num {
+    width:28px; height:28px;
+    background:var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; color:var(--navy);
+    flex-shrink:0; margin-top:1px;
+  }
+  .ex-step-text { font-size:14px; color:var(--text-soft); line-height:1.7; }
+  .exercise-textarea {
+    width:100%;
+    padding:14px;
+    border:1.5px solid var(--border);
+    border-radius:8px;
+    font-family:'DM Sans',sans-serif;
+    font-size:14px; color:var(--text-main);
+    resize:vertical;
+    min-height:90px;
+    background:var(--cream);
+    margin-top:12px;
+    transition:border-color 0.2s;
+  }
+  .exercise-textarea:focus { border-color:var(--gold); outline:none; background:var(--white); }
+  .exercise-textarea::placeholder { color:var(--slate-light); }
+
+  /* Quiz */
+  .quiz-card {
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:28px;
+    margin:16px 0;
+    box-shadow:var(--shadow);
+  }
+  .quiz-q-num { font-size:11px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+  .quiz-question { font-size:16px; font-weight:600; color:var(--navy); margin-bottom:20px; line-height:1.5; }
+  .quiz-options { display:flex; flex-direction:column; gap:10px; }
+  .quiz-option {
+    display:flex; align-items:flex-start; gap:12px;
+    padding:14px 18px;
+    border:1.5px solid var(--border);
+    border-radius:8px;
+    cursor:pointer;
+    transition:all 0.15s;
+  }
+  .quiz-option:hover { border-color:var(--gold); background:rgba(201,151,58,0.04); }
+  .quiz-option.selected { border-color:var(--gold); background:rgba(201,151,58,0.08); }
+  .quiz-option.correct { border-color:var(--success); background:rgba(16,185,129,0.08); }
+  .quiz-option.wrong { border-color:var(--danger); background:rgba(239,68,68,0.05); }
+  .quiz-opt-circle {
+    width:20px; height:20px;
+    border-radius:50%;
+    border:2px solid var(--border);
+    flex-shrink:0; margin-top:1px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px;
+  }
+  .quiz-option.selected .quiz-opt-circle { border-color:var(--gold); background:var(--gold); color:var(--navy); }
+  .quiz-option.correct .quiz-opt-circle { border-color:var(--success); background:var(--success); color:white; }
+  .quiz-option.wrong .quiz-opt-circle { border-color:var(--danger); background:var(--danger); color:white; }
+  .quiz-opt-text { font-size:14px; color:var(--text-soft); line-height:1.6; }
+  .quiz-feedback {
+    margin-top:12px; padding:12px 16px;
+    border-radius:8px; font-size:13px; line-height:1.6;
+  }
+  .quiz-feedback.correct-fb { background:rgba(16,185,129,0.08); color:#065f46; border:1px solid rgba(16,185,129,0.2); }
+  .quiz-feedback.wrong-fb { background:rgba(239,68,68,0.06); color:#991b1b; border:1px solid rgba(239,68,68,0.15); }
+
+  /* Scenario */
+  .scenario-box {
+    background:linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius:14px;
+    padding:28px;
+    color:var(--white);
+    margin:24px 0;
+  }
+  .scenario-label {
+    font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:2px;
+    color:var(--gold-light); margin-bottom:12px; display:block;
+  }
+  .scenario-box p { font-size:14px; color:rgba(255,255,255,0.8); line-height:1.7; margin-bottom:0; }
+
+  /* Lesson Nav */
+  .lesson-nav {
+    display:flex; justify-content:space-between;
+    margin-top:48px; padding-top:24px;
+    border-top:1px solid var(--border);
+  }
+  .lesson-nav-btn {
+    display:flex; align-items:center; gap:8px;
+    padding:12px 20px;
+    border-radius:8px;
+    font-size:13px; font-weight:600;
+    cursor:pointer; border:none;
+    font-family:'DM Sans',sans-serif;
+    transition:all 0.2s;
+  }
+  .lesson-nav-btn.prev { background:var(--white); color:var(--slate); border:1px solid var(--border); }
+  .lesson-nav-btn.prev:hover { border-color:var(--slate-light); color:var(--navy); }
+  .lesson-nav-btn.next { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); }
+  .lesson-nav-btn.next:hover { box-shadow:0 4px 16px rgba(201,151,58,0.35); transform:translateY(-1px); }
+
+  /* Complete banner */
+  .complete-banner {
+    background:linear-gradient(135deg,#065f46,#059669);
+    border-radius:12px;
+    padding:20px 24px;
+    display:flex; align-items:center; gap:16px;
+    margin-top:20px;
+  }
+  .complete-banner .cb-icon { font-size:28px; }
+  .complete-banner h3 { font-size:16px; font-weight:700; color:var(--white); margin-bottom:2px; }
+  .complete-banner p { font-size:13px; color:rgba(255,255,255,0.8); }
+
+  /* ─── PROGRESS PAGE ─────────────────────────────────────────── */
+  #page-progress { padding:40px; max-width:1100px; margin:0 auto; }
+  .progress-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:28px; }
+  .progress-module-card {
+    background:var(--white);
+    border-radius:14px;
+    border:1px solid var(--border);
+    padding:24px;
+    box-shadow:var(--shadow);
+  }
+  .pm-header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .pm-icon { font-size:24px; }
+  .pm-title { font-size:15px; font-weight:700; color:var(--navy); }
+  .pm-sub { font-size:12px; color:var(--slate-light); }
+  .pm-pct {
+    margin-left:auto;
+    font-family:'DM Mono',monospace;
+    font-size:20px; font-weight:700; color:var(--gold);
+  }
+  .skills-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+  .skill-item { display:flex; align-items:center; gap:8px; }
+  .skill-bar-bg { flex:1; background:var(--border); border-radius:4px; height:6px; }
+  .skill-bar-fill { height:100%; border-radius:4px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); }
+  .skill-label { font-size:12px; color:var(--slate); width:100px; }
+  .skill-pct { font-size:12px; font-weight:600; color:var(--navy); width:32px; text-align:right; font-family:'DM Mono',monospace; }
+
+  .score-history-card {
+    background:var(--white);
+    border-radius:14px; border:1px solid var(--border);
+    padding:24px; box-shadow:var(--shadow);
+    margin-top:24px; grid-column:1/-1;
+  }
+  .score-history-card h3 {
+    font-family:'Playfair Display',serif;
+    font-size:18px; color:var(--navy); margin-bottom:18px;
+  }
+  .score-table { width:100%; border-collapse:collapse; }
+  .score-table th { text-align:left; padding:10px 14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--slate); border-bottom:2px solid var(--border); }
+  .score-table td { padding:12px 14px; font-size:13px; color:var(--text-soft); border-bottom:1px solid var(--border); }
+  .score-table tr:last-child td { border-bottom:none; }
+  .score-pill {
+    display:inline-block;
+    padding:3px 10px; border-radius:20px;
+    font-size:12px; font-weight:700;
+  }
+  .score-pill.high { background:rgba(16,185,129,0.1); color:var(--success); }
+  .score-pill.mid { background:rgba(245,158,11,0.1); color:var(--warn); }
+  .score-pill.low { background:rgba(239,68,68,0.1); color:var(--danger); }
+
+  /* ─── PROFILE PAGE ──────────────────────────────────────────── */
+  #page-profile { padding:40px; max-width:900px; margin:0 auto; }
+  .profile-header-card {
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    border-radius:16px; padding:36px;
+    display:flex; align-items:center; gap:28px;
+    margin-bottom:28px;
+  }
+  .profile-avatar-big {
+    width:80px; height:80px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:32px; font-weight:700; color:var(--navy);
+    flex-shrink:0;
+  }
+  .profile-info h2 {
+    font-family:'Playfair Display',serif;
+    font-size:26px; color:var(--white); margin-bottom:4px;
+  }
+  .profile-info p { color:rgba(255,255,255,0.6); font-size:14px; }
+  .profile-badges {
+    display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;
+  }
+  .badge-item {
+    display:flex; align-items:center; gap:5px;
+    padding:4px 10px;
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    font-size:11px; color:rgba(255,255,255,0.75);
+  }
+  .cert-card {
+    background:var(--white);
+    border:2px dashed var(--gold);
+    border-radius:16px;
+    padding:40px;
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .cert-card .cert-icon { font-size:48px; margin-bottom:12px; }
+  .cert-card h3 {
+    font-family:'Playfair Display',serif;
+    font-size:20px; color:var(--navy); margin-bottom:6px;
+  }
+  .cert-card p { font-size:14px; color:var(--slate); margin-bottom:20px; }
+
+  /* ─── TOAST ─────────────────────────────────────────────────── */
+  .toast {
+    position:fixed; bottom:28px; right:28px;
+    background:var(--navy);
+    color:var(--white);
+    padding:14px 20px;
+    border-radius:10px;
+    font-size:14px;
+    box-shadow:var(--shadow-lg);
+    z-index:1000;
+    display:flex; align-items:center; gap:10px;
+    transform:translateY(60px); opacity:0;
+    transition:transform 0.3s, opacity 0.3s;
+    max-width:320px;
+  }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .toast.success .toast-dot { color:var(--success); }
+  .toast.gold .toast-dot { color:var(--gold); }
+
+  /* ─── SCORE MODAL ────────────────────────────────────────────── */
+  .modal-overlay {
+    position:fixed; inset:0;
+    background:rgba(10,22,40,0.6);
+    display:none; align-items:center; justify-content:center;
+    z-index:200;
+    backdrop-filter:blur(4px);
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-box {
+    background:var(--white);
+    border-radius:20px;
+    padding:40px;
+    max-width:480px; width:90%;
+    text-align:center;
+    box-shadow:var(--shadow-lg);
+    animation:slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  .modal-box .score-ring {
+    width:100px; height:100px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 20px;
+    font-family:'Playfair Display',serif;
+    font-size:32px; font-weight:700; color:var(--navy);
+  }
+  .modal-box h2 { font-family:'Playfair Display',serif; font-size:26px; color:var(--navy); margin-bottom:8px; }
+  .modal-box p { color:var(--slate); font-size:14px; margin-bottom:24px; }
+  .modal-box .btn-row { display:flex; gap:12px; justify-content:center; }
+  .btn-outline {
+    padding:10px 22px; border:1.5px solid var(--border);
+    border-radius:8px; font-size:14px; font-weight:600;
+    color:var(--slate); background:transparent;
+    cursor:pointer; font-family:'DM Sans',sans-serif;
+    transition:all 0.2s;
+  }
+  .btn-outline:hover { border-color:var(--slate-light); color:var(--navy); }
+  .btn-gold {
+    padding:10px 22px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    border:none; border-radius:8px;
+    font-size:14px; font-weight:700;
+    color:var(--navy); cursor:pointer;
+    font-family:'DM Sans',sans-serif;
+    transition:all 0.2s;
+  }
+  .btn-gold:hover { box-shadow:0 4px 14px rgba(201,151,58,0.35); transform:translateY(-1px); }
+
+  /* Responsive */
+  @media(max-width:1000px) {
+    #auth-screen { grid-template-columns:1fr; }
+    .auth-left { display:none; }
+    .dash-grid { grid-template-columns:1fr; }
+    .curriculum-grid { grid-template-columns:repeat(2,1fr); }
+    #page-lesson.active { grid-template-columns:1fr; }
+    .lesson-sidebar { display:none; }
+    .lesson-main { padding:28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- AUTH SCREEN -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="auth-screen" class="screen active">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="logo-mark">
+        <div class="logo-icon">🎯</div>
+        <div class="logo-text">
+          Consultative Selling Academy
+          <span>Powered by SPIN® Methodology</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-hero">
+      <h1>Master the Art of <em>Consultative</em> Selling</h1>
+      <p>Based on Neil Rackham's groundbreaking 12-year, 35,000-call research study. Learn the SPIN® model — the only selling methodology proven to work in complex, high-value sales.</p>
+      <div class="auth-stats">
+        <div class="auth-stat">
+          <span class="num">35K+</span>
+          <span class="lbl">Sales Calls Analysed</span>
+        </div>
+        <div class="auth-stat">
+          <span class="num">17%</span>
+          <span class="lbl">Avg Revenue Lift</span>
+        </div>
+        <div class="auth-stat">
+          <span class="num">8</span>
+          <span class="lbl">Core Modules</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <!-- LOGIN FORM -->
+      <div id="login-form">
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in to continue your learning journey</p>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@company.com" value="demo@spinacademy.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" value="demo1234">
+        </div>
+        <button class="btn-primary" onclick="doLogin()">Sign In →</button>
+        <p class="auth-switch">New here? <a onclick="showRegister()">Create your free account</a></p>
+        <p style="text-align:center;margin-top:12px;font-size:12px;color:#94a3b8;">Demo: email any + password any</p>
+      </div>
+      <!-- REGISTER FORM -->
+      <div id="register-form" style="display:none;">
+        <h2>Join the Academy</h2>
+        <p class="sub">Start your consultative selling mastery today</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label>Your Industry</label>
+          <select id="reg-industry">
+            <option>Technology / SaaS</option>
+            <option>Financial Services</option>
+            <option>Consulting</option>
+            <option>Manufacturing</option>
+            <option>Healthcare</option>
+            <option>Real Estate</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-pass" placeholder="Min. 8 characters">
+        </div>
+        <button class="btn-primary" onclick="doRegister()">Create Account →</button>
+        <p class="auth-switch">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- APP SCREEN -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="app-screen" class="screen">
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="nav-brand">
+      <div class="nav-logo">🎯</div>
+      <span>Consultative Selling Academy</span>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active" onclick="showPage('dashboard')">Dashboard</div>
+      <div class="nav-link" onclick="showPage('curriculum')">Curriculum</div>
+      <div class="nav-link" onclick="showPage('progress')">My Progress</div>
+      <div class="nav-link" onclick="showPage('profile')">Profile & Cert</div>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user-name" id="nav-username"></span>
+      <div class="nav-avatar" id="nav-avatar"></div>
+      <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="page-dashboard" class="page active">
+    <div style="padding:40px; max-width:1280px; margin:0 auto;">
+      <div class="dash-welcome">
+        <h1>Good day, <span id="welcome-name"></span> 👋</h1>
+        <p>Continue your SPIN® Selling mastery. You're making excellent progress.</p>
+      </div>
+      <div class="dash-stats">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-label">Lessons Completed</div>
+          <div class="stat-value" id="stat-lessons">0</div>
+          <div class="stat-sub">of 48 total lessons</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-label">Average Quiz Score</div>
+          <div class="stat-value" id="stat-score">—</div>
+          <div class="stat-sub">across all assessments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-label">Learning Streak</div>
+          <div class="stat-value" id="stat-streak">1</div>
+          <div class="stat-sub">days in a row</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-label">XP Points</div>
+          <div class="stat-value" id="stat-xp">0</div>
+          <div class="stat-sub">Keep learning to earn more</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div>
+          <div class="continue-section">
+            <h2>Your Learning Modules</h2>
+            <div id="dash-modules"></div>
+          </div>
+        </div>
+        <div class="dash-sidebar">
+          <div class="sidebar-card">
+            <h3>🏅 Achievements</h3>
+            <div id="achievements-list"></div>
+          </div>
+          <div class="sidebar-card">
+            <h3>🥇 Leaderboard</h3>
+            <div id="leaderboard-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRICULUM PAGE -->
+  <div id="page-curriculum" class="page">
+    <div style="padding:40px; max-width:1280px; margin:0 auto;">
+      <div class="page-header">
+        <h1>Full Curriculum</h1>
+        <p>A comprehensive 8-module learning journey built from Neil Rackham's SPIN® Selling and The SPIN® Selling Fieldbook. Progress sequentially for maximum impact.</p>
+      </div>
+      <div class="curriculum-grid" id="curriculum-grid"></div>
+    </div>
+  </div>
+
+  <!-- LESSON PAGE -->
+  <div id="page-lesson" class="page">
+    <div class="lesson-sidebar" id="lesson-sidebar">
+      <div class="lesson-sidebar-header">
+        <div class="back-btn" onclick="showPage('curriculum')">← Back to Curriculum</div>
+        <h3 id="sidebar-mod-title"></h3>
+        <div class="mod-progress">
+          <div class="mod-progress-fill" id="sidebar-progress" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="lesson-list"></div>
+    </div>
+    <div class="lesson-main" id="lesson-main">
+      <div id="lesson-content"></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS PAGE -->
+  <div id="page-progress" class="page">
+    <div style="padding:40px; max-width:1100px; margin:0 auto;">
+      <div class="page-header">
+        <h1>My Progress</h1>
+        <p>Track your mastery across all SPIN® Selling competencies and review your quiz history.</p>
+      </div>
+      <div class="progress-grid" id="progress-grid"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE PAGE -->
+  <div id="page-profile" class="page">
+    <div style="padding:40px; max-width:900px; margin:0 auto;">
+      <div class="profile-header-card">
+        <div class="profile-avatar-big" id="profile-avatar-big"></div>
+        <div class="profile-info">
+          <h2 id="profile-name"></h2>
+          <p id="profile-email"></p>
+          <div class="profile-badges" id="profile-badges"></div>
+        </div>
+      </div>
+      <div class="cert-card" id="cert-card">
+        <div class="cert-icon">🎓</div>
+        <h3>SPIN® Consultative Selling Certificate</h3>
+        <p id="cert-status-text">Complete all 8 modules and score 70%+ on each assessment to earn your certificate.</p>
+        <button class="btn-gold" id="cert-btn" onclick="downloadCert()" style="display:none">Download Certificate</button>
+        <div id="cert-progress-wrap"></div>
+      </div>
+      <div class="sidebar-card" style="background:var(--white); border-radius:14px; border:1px solid var(--border); padding:24px; box-shadow:var(--shadow);">
+        <h3 style="font-family:'Playfair Display',serif; font-size:18px; color:var(--navy); margin-bottom:18px;">Update Profile</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="edit-name" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:14px; background:var(--cream);">
+        </div>
+        <div class="form-group">
+          <label>Industry</label>
+          <select id="edit-industry" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:14px; background:var(--cream);">
+            <option>Technology / SaaS</option><option>Financial Services</option><option>Consulting</option><option>Manufacturing</option><option>Healthcare</option><option>Real Estate</option><option>Other</option>
+          </select>
+        </div>
+        <button class="btn-gold" onclick="saveProfile()" style="padding:12px 28px; margin-top:8px;">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE MODAL -->
+<div class="modal-overlay" id="score-modal">
+  <div class="modal-box">
+    <div class="score-ring" id="modal-score-ring"></div>
+    <h2 id="modal-title"></h2>
+    <p id="modal-msg"></p>
+    <div class="btn-row">
+      <button class="btn-outline" onclick="closeModal()">Review Answers</button>
+      <button class="btn-gold" onclick="nextAfterQuiz()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-dot">●</span>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA — Curriculum built from SPIN Selling + Fieldbook
+// ═══════════════════════════════════════════════════
+const CURRICULUM = [
+  {
+    id: 1, icon: '🔬', color: '#6366f1',
+    title: 'The Science of Major Sales',
+    subtitle: 'Research foundations & why traditional selling fails in complex sales',
+    lessons: 6, status: 'progress',
+    tag: 'Foundation',
+    lessons_data: [
+      {
+        id: 'l1-1', type: 'concept', title: 'Why Major Sales Are Different',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Why Major Sales Are Different</h1>
+          <div class="lesson-meta-row">
+            <span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 1 · Lesson 1</span>
+          </div>
+          <div class="lesson-body">
+            <p>Most sales training was built for small, single-call sales. The pioneering 1920s researcher E.K. Strong introduced features & benefits, closing techniques, and objection-handling — concepts that have dominated sales training for over 60 years. But there's a fundamental problem: <strong>these methods don't work in larger, complex sales.</strong></p>
+            <div class="callout research">
+              <span class="callout-label">📊 The Research</span>
+              <p>Neil Rackham's Huthwaite team analysed <strong>more than 35,000 sales calls</strong> over 12 years across 23 countries. What they found was startling: the behaviours that predict success in small sales actually <em>hurt</em> performance in major sales.</p>
+            </div>
+            <h2>Characteristics of the Major Sale</h2>
+            <p>A major sale differs from a small sale in four critical ways:</p>
+            <ul>
+              <li><strong>Long selling cycle:</strong> Major sales unfold over months, requiring multiple meetings and sustained relationship-building.</li>
+              <li><strong>Large decision impact:</strong> The buyer has much more to lose from a wrong decision — this changes their psychology entirely.</li>
+              <li><strong>Multiple decision makers:</strong> You rarely sell to one person. Committees, procurement, and senior stakeholders all play a role.</li>
+              <li><strong>Ongoing relationship:</strong> After the sale, buyer and seller must work together — the buyer knows this going in.</li>
+            </ul>
+            <h2>The Four Stages of Every Sales Call</h2>
+            <p>Regardless of whether you're in a small or major sale, every sales call moves through four distinct stages:</p>
+            <table class="spin-table">
+              <tr><th>Stage</th><th>What Happens</th><th>Key Skill</th></tr>
+              <tr><td><strong>Preliminaries</strong></td><td>Opening the call, building initial rapport</td><td>Effective opening</td></tr>
+              <tr><td><strong>Investigating</strong></td><td>Uncovering and developing buyer needs</td><td>SPIN® Questions</td></tr>
+              <tr><td><strong>Demonstrating Capability</strong></td><td>Showing how you can help</td><td>Benefits (not features)</td></tr>
+              <tr><td><strong>Obtaining Commitment</strong></td><td>Moving the sale forward</td><td>Advance planning</td></tr>
+            </table>
+            <div class="callout key">
+              <span class="callout-label">🔑 Key Insight</span>
+              <p>In major sales, the <strong>Investigating stage</strong> is by far the most important. Top performers spend proportionally more time asking questions and developing needs than average performers.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l1-2', type: 'concept', title: 'Call Outcomes: Orders, Advances & Continuations',
+        duration: '6 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Call Outcomes: Orders, Advances & Continuations</h1>
+          <div class="lesson-meta-row"><span>⏱ 6 min read</span><span>⭐ 50 XP</span><span>Module 1 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <p>In smaller sales, every call ends in either a Sale or a No-Sale. Major sales are more complex — a single call rarely ends with an order. Rackham's research revealed four distinct call outcomes:</p>
+            <table class="spin-table">
+              <tr><th>Outcome</th><th>Definition</th><th>Example</th></tr>
+              <tr><td><strong>Order / Sale</strong></td><td>Buyer commits to purchase</td><td>"I'll sign the contract today."</td></tr>
+              <tr><td><strong>Advance</strong></td><td>Buyer agrees to an action that moves the sale forward</td><td>"I'll introduce you to our VP next week."</td></tr>
+              <tr><td><strong>Continuation</strong></td><td>Sale continues, but no forward action agreed</td><td>"Let's meet again sometime."</td></tr>
+              <tr><td><strong>No-Sale</strong></td><td>Buyer actively refuses to continue</td><td>"We've decided to go with another vendor."</td></tr>
+            </table>
+            <div class="callout key">
+              <span class="callout-label">🔑 Critical Distinction</span>
+              <p>Most salespeople confuse Continuations with Advances. A positive meeting that ends with "I enjoyed this, let's meet again" is a <strong>Continuation</strong> — not progress. Successful sellers plan specific Advances before every call.</p>
+            </div>
+            <h2>Planning Advances</h2>
+            <p>Before each call, ask yourself: "What specific action can I realistically get the buyer to agree to that will move this sale forward?" Think in terms of:</p>
+            <ul>
+              <li>Getting an introduction to another decision maker</li>
+              <li>Arranging a product demonstration at buyer's site</li>
+              <li>Getting the buyer to call one of your reference customers</li>
+              <li>Securing a place on their vendor evaluation list</li>
+              <li>Getting agreement to receive a proposal</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'l1-3', type: 'exercise', title: 'Exercise: Planning Your Advance',
+        duration: '10 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Planning Your Advance</h1>
+          <div class="lesson-meta-row"><span>⏱ 10 min</span><span>⭐ 75 XP</span><span>Module 1 · Lesson 3</span></div>
+          <div class="lesson-body">
+            <p>From the SPIN® Fieldbook: This exercise helps you think like a top performer by planning specific Advances before your next sales call.</p>
+            <div class="exercise-card">
+              <h3>Brainstorming Possible Advances</h3>
+              <p class="ex-desc">Select a real customer you are scheduled to meet in the next two weeks. Use the questions below to plan your call strategically.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>Describe the customer:</strong> Who are they, what stage of the sales cycle are you in, and what do you know about their needs so far?
+                  <textarea class="exercise-textarea" placeholder="e.g. Mid-size fintech company, second meeting, they've expressed interest in our reporting module but budget sign-off is needed from the CFO..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>Brainstorm potential Advances:</strong> List as many specific actions the buyer could take that would move this sale forward. Go for quantity — aim for 5+.
+                  <textarea class="exercise-textarea" placeholder="1. Introduce me to CFO&#10;2. Arrange a product demo for the team&#10;3. Call our reference customer..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text"><strong>Select your primary Call Objective:</strong> Choose the highest realistic Advance from your list. What is your best-case Advance for this call?
+                  <textarea class="exercise-textarea" placeholder="My primary objective is..." style="min-height:60px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">4</div>
+                <div class="ex-step-text"><strong>After the call — review:</strong> Did you achieve your Advance? Was it actually an Advance or a Continuation? What would you do differently?
+                  <textarea class="exercise-textarea" placeholder="Post-call reflection..." style="min-height:60px;"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l1-4', type: 'quiz', title: 'Check Yourself: Call Outcomes',
+        duration: '5 min', xp: 100,
+        content: `quiz-1`
+      },
+      {
+        id: 'l1-5', type: 'concept', title: 'The Myth of Closing Techniques',
+        duration: '7 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">The Myth of Closing Techniques</h1>
+          <div class="lesson-meta-row"><span>⏱ 7 min read</span><span>⭐ 50 XP</span><span>Module 1 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <p>For decades, sales trainers have taught techniques like the Alternative Close ("Would you prefer Tuesday or Thursday?"), the Assumptive Close, and the Urgency Close. Rackham's research tested these — with disturbing results.</p>
+            <div class="callout research">
+              <span class="callout-label">📊 Research Finding</span>
+              <p>In small sales, closing techniques increased sales success. But in major sales — particularly with sophisticated buyers — closing techniques <strong>reduced</strong> success rates and post-sale customer satisfaction.</p>
+            </div>
+            <h2>Why Pressure Closes Backfire in Major Sales</h2>
+            <ul>
+              <li><strong>Sophisticated buyers resent manipulation.</strong> When they feel pressured, they often delay or cancel to reassert control.</li>
+              <li><strong>The stakes are too high.</strong> A buyer committing to a large purchase under pressure will have buyer's remorse — damaging the long-term relationship.</li>
+              <li><strong>The decision involves others.</strong> Even if your contact is pressured into a yes, other decision makers haven't been convinced.</li>
+            </ul>
+            <h2>The Right Way to Obtain Commitment</h2>
+            <p>Rackham identified four behaviours used by successful closers in major sales:</p>
+            <ol>
+              <li><strong>Check that key concerns are addressed:</strong> "Is there anything else you'd like to understand before we discuss next steps?"</li>
+              <li><strong>Summarise the benefits:</strong> Briefly restate how your solution addresses the buyer's Explicit Needs.</li>
+              <li><strong>Propose a realistic Advance:</strong> Not necessarily the final order — but the logical next step.</li>
+              <li><strong>Confirm the commitment:</strong> Make sure the action agreed is specific and time-bound.</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 'l1-6', type: 'concept', title: 'How Needs Develop in Major Sales',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">How Needs Develop in Major Sales</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 1 · Lesson 6</span></div>
+          <div class="lesson-body">
+            <h2>Implied vs Explicit Needs</h2>
+            <p>One of the most important distinctions in the SPIN® model is between two types of buyer needs:</p>
+            <table class="spin-table">
+              <tr><th>Type</th><th>Definition</th><th>Example</th><th>Action Required</th></tr>
+              <tr><td><strong>Implied Need</strong></td><td>Statement of dissatisfaction, difficulty, or problem</td><td>"Our current reports are slow to generate."</td><td>Develop it further — don't jump to solution yet</td></tr>
+              <tr><td><strong>Explicit Need</strong></td><td>Clear statement of want or desire</td><td>"We need a reporting system that delivers results in under 5 seconds."</td><td>Now you can demonstrate how you meet this need</td></tr>
+            </table>
+            <div class="callout key">
+              <span class="callout-label">🔑 Key Insight</span>
+              <p>In small sales, uncovering Implied Needs is often sufficient — the buyer says they have a problem and you offer a solution. In major sales, this fails. You must develop Implied Needs into Explicit Needs before offering solutions. This is exactly what SPIN® questions do.</p>
+            </div>
+            <h2>The Value Equation</h2>
+            <p>A buyer will only buy when the perceived value of the solution exceeds the cost and inconvenience of change. Your job is to grow the "value" side of this equation by helping the buyer understand the full severity of their problems — before you present your solution.</p>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'A buyer says, "I enjoyed meeting you — let\'s catch up again next month." This is an example of a:', opts: ['Advance','Order','Continuation','No-Sale'], correct: 2, fb: ['A Continuation has no specific forward action agreed — "let\'s catch up" is vague and moves nothing forward.'] },
+      { q: 'Which type of buyer need is: "We need a CRM that integrates with Salesforce by Q3"?', opts: ['Implied Need','Explicit Need','Situational Need','Provisional Need'], correct: 1, fb: ['An Explicit Need is a clear, specific want or desire — this statement tells you exactly what the buyer wants.'] },
+      { q: 'Rackham\'s research found that closing techniques in major sales:', opts: ['Significantly increase success','Have no effect','Can reduce success rates','Only work with new buyers'], correct: 2, fb: ['Closing pressure backfires with sophisticated buyers in high-value sales — they feel manipulated and delay or cancel decisions.'] },
+      { q: 'The most important stage of a major sales call is:', opts: ['Preliminaries','Investigating','Demonstrating Capability','Obtaining Commitment'], correct: 1, fb: ['The Investigating stage — where you ask SPIN® questions — is where major sales are won or lost.'] }
+    ]
+  },
+  {
+    id: 2, icon: '📍', color: '#10b981',
+    title: 'Situation Questions',
+    subtitle: 'Gathering context without interrogating your buyer',
+    lessons: 6, status: 'progress',
+    tag: 'S in SPIN',
+    lessons_data: [
+      {
+        id: 'l2-1', type: 'concept', title: 'What Are Situation Questions?',
+        duration: '7 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">What Are Situation Questions?</h1>
+          <div class="lesson-meta-row"><span>⏱ 7 min read</span><span>⭐ 50 XP</span><span>Module 2 · Lesson 1</span></div>
+          <div class="lesson-body">
+            <p>Situation Questions collect facts and background about the buyer's current situation. They're the most commonly asked type of question — and the most dangerous when overused.</p>
+            <div class="callout research">
+              <span class="callout-label">📊 Research Finding</span>
+              <p>Rackham's research found that <strong>less successful salespeople ask significantly more Situation Questions</strong> than top performers. Situation Questions are easy and comfortable to ask — which is precisely why inexperienced sellers over-rely on them.</p>
+            </div>
+            <h2>Examples of Situation Questions</h2>
+            <ul>
+              <li>"How many people are in your sales team?"</li>
+              <li>"What CRM system are you currently using?"</li>
+              <li>"How long have you been in this market segment?"</li>
+              <li>"What is your current reporting process?"</li>
+            </ul>
+            <h2>The Problem with Too Many Situation Questions</h2>
+            <p>Buyers don't benefit from answering Situation Questions — only the seller gains information. When you ask too many, buyers become bored or annoyed. The key rule: <strong>only ask Situation Questions you genuinely need to ask.</strong> Research what you can before the call — then ask targeted questions that lead naturally to problems.</p>
+          </div>
+        `
+      },
+      {
+        id: 'l2-2', type: 'concept', title: 'When to Use Situation Questions',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">When to Use Situation Questions: Low & High Risk Areas</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 2 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <p>Not all Situation Questions carry the same risk. The SPIN® Fieldbook identifies clear guidance on when they add value versus when they damage your credibility.</p>
+            <table class="spin-table">
+              <tr><th>Low-Risk Areas ✅</th><th>High-Risk Areas ⚠️</th></tr>
+              <tr><td>New customers (you genuinely need the info)</td><td>Late in the selling cycle</td></tr>
+              <tr><td>Early in the selling cycle</td><td>Irrelevant business areas</td></tr>
+              <tr><td>When the buyer's situation has changed</td><td>Excessive use with any buyer</td></tr>
+              <tr><td>To build a bridge into Problem Questions</td><td>Sensitive topics (authority levels, internal conflict)</td></tr>
+            </table>
+            <h2>The Art of Linking Questions</h2>
+            <p>Top performers ask Situation Questions that flow naturally by linking to what the buyer just said, what they've observed, or third-party information:</p>
+            <div class="scenario-box">
+              <span class="scenario-label">💬 Example Conversation</span>
+              <p><strong>Seller:</strong> "What kind of billing system do you currently use?" <br><br>
+              <strong>Buyer:</strong> "We use two systems — our legacy platform for enterprise clients and a newer cloud solution for SMEs."<br><br>
+              <strong>Seller (linking):</strong> "Many companies with dual systems find that reconciliation at month-end takes significantly longer. Is that an issue for your team?" ← This naturally flows into a Problem Question.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l2-3', type: 'exercise', title: 'Exercise: Pre-Call Situation Planning',
+        duration: '12 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Pre-Call Situation Planning</h1>
+          <div class="lesson-meta-row"><span>⏱ 12 min</span><span>⭐ 75 XP</span><span>Module 2 · Lesson 3</span></div>
+          <div class="lesson-body">
+            <div class="exercise-card">
+              <h3>Focused Situation Question Planning</h3>
+              <p class="ex-desc">The goal: plan only the Situation Questions you absolutely need to ask — and eliminate those you can research in advance.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>Select an upcoming call.</strong> Name the company and your contact's role.
+                  <textarea class="exercise-textarea" placeholder="Company name, contact's title..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>List all the Situation Questions you're tempted to ask</strong> (brain-dump, no filter).
+                  <textarea class="exercise-textarea" placeholder="How big is your team? What's your budget cycle? What systems do you use?..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text"><strong>Cross out anything you can research</strong> using LinkedIn, their website, their annual report, or news. What's left?
+                  <textarea class="exercise-textarea" placeholder="After research, I still need to ask..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">4</div>
+                <div class="ex-step-text"><strong>Rewrite each remaining question</strong> so it links to a problem area you know they're likely to face.
+                  <textarea class="exercise-textarea" placeholder="Instead of 'What CRM do you use?' → 'Many companies in your space find that their CRM struggles with long deal cycles — how does your system handle multi-stakeholder opportunities?'"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l2-4', type: 'quiz', title: 'Check Yourself: Situation Questions',
+        duration: '5 min', xp: 100, content: 'quiz-2'
+      },
+      {
+        id: 'l2-5', type: 'concept', title: 'Beyond the Basics: Situation Questions',
+        duration: '6 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Beyond the Basics: Situation Questions</h1>
+          <div class="lesson-meta-row"><span>⏱ 6 min read</span><span>⭐ 50 XP</span><span>Module 2 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <p>Advanced SPIN® practitioners know that Situation Questions don't need to follow a rigid sequence — in fact, forcing a sequence makes conversations feel scripted and unnatural.</p>
+            <h2>You Don't Need to Use SPIN® Questions in Rigid Order</h2>
+            <p>While the <em>logic</em> of SPIN® moves from Situation → Problem → Implication → Need-payoff, the best conversations flow organically. A single good Situation Question might reveal an Implied Need immediately — which means you can jump directly to Implication Questions.</p>
+            <div class="callout tip">
+              <span class="callout-label">💡 Pro Tip</span>
+              <p>Think of Situation Questions as "entry points" that give you a foothold to explore the buyer's world. The best Situation Questions are those that simultaneously gather context AND suggest a direction toward problems the buyer may not have fully articulated.</p>
+            </div>
+            <h2>Situation Questions for Existing Clients</h2>
+            <p>For long-term customers, Situation Questions serve a different purpose — they signal that you're staying current with their business. Asking about recent organisational changes, market shifts, or new initiatives shows you're an engaged partner, not just an account manager.</p>
+          </div>
+        `
+      },
+      {
+        id: 'l2-6', type: 'exercise', title: 'Scenario Practice: B2B Software Sale',
+        duration: '10 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Scenario Practice: B2B Software Sale</h1>
+          <div class="lesson-meta-row"><span>⏱ 10 min</span><span>⭐ 75 XP</span><span>Module 2 · Lesson 6</span></div>
+          <div class="lesson-body">
+            <div class="scenario-box">
+              <span class="scenario-label">📋 Scenario</span>
+              <p>You sell a B2B analytics platform. You're meeting the Head of Sales Operations at a 200-person SaaS company for the first time. From LinkedIn research, you know they recently promoted internally to this role (3 months ago) and the company raised Series B funding last year. They use Salesforce as their CRM.</p>
+            </div>
+            <div class="exercise-card">
+              <h3>Write Your Opening Situation Questions</h3>
+              <p class="ex-desc">Given what you already know, write 3 focused Situation Questions that would be genuinely necessary and naturally lead toward problems you can solve.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text">Situation Question 1 (link to their recent role change):
+                  <textarea class="exercise-textarea" placeholder="Since stepping into this role, what's been your biggest..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text">Situation Question 2 (link to their Salesforce usage):
+                  <textarea class="exercise-textarea" placeholder="How are you currently using Salesforce for..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text">Situation Question 3 (link to Series B growth):
+                  <textarea class="exercise-textarea" placeholder="With the growth you're targeting post-Series B, how are you..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'Research shows that less successful sellers tend to ask:', opts: ['More Problem Questions','More Situation Questions','More Implication Questions','More Need-payoff Questions'], correct: 1, fb: ['Situation Questions are the easiest to ask but least beneficial to the buyer — inexperienced sellers over-rely on them.'] },
+      { q: 'Which is a HIGH-RISK time to ask Situation Questions?', opts: ['With new customers early in the cycle','When the buyer\'s business situation has changed','Late in the selling cycle with a long-standing customer','Early in the call with a new prospect'], correct: 2, fb: ['Asking basic Situation Questions late in the cycle signals you haven\'t been listening — damaging your credibility.'] },
+      { q: 'The best Situation Questions are ones that:', opts: ['Cover all possible background info','Can be researched beforehand','Link naturally to problem areas the buyer may face','Are open-ended and broad'], correct: 2, fb: ['Focused Situation Questions that link to likely problem areas flow naturally into Problem Questions.'] }
+    ]
+  },
+  {
+    id: 3, icon: '🔍', color: '#f59e0b',
+    title: 'Problem Questions',
+    subtitle: 'Uncovering the pain that creates buying motivation',
+    lessons: 6, status: 'locked',
+    tag: 'P in SPIN',
+    lessons_data: [
+      {
+        id: 'l3-1', type: 'concept', title: 'The Power of Problem Questions',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">The Power of Problem Questions</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 3 · Lesson 1</span></div>
+          <div class="lesson-body">
+            <p>Problem Questions ask about the buyer's difficulties, dissatisfactions, or problems. They are the engine that drives need development in both small and large sales.</p>
+            <div class="callout research">
+              <span class="callout-label">📊 Research Finding</span>
+              <p>Rackham's research showed that <strong>top performers ask significantly more Problem Questions than average performers</strong> — though the difference is less dramatic than with Implication Questions. The skill is not just asking more Problem Questions, but asking the RIGHT ones.</p>
+            </div>
+            <h2>Examples of Problem Questions</h2>
+            <ul>
+              <li>"How satisfied are you with your current approach to...?"</li>
+              <li>"What difficulties do you encounter when...?"</li>
+              <li>"Is it ever a problem when...?"</li>
+              <li>"What challenges does your team face with...?"</li>
+              <li>"How reliable is your current...?"</li>
+            </ul>
+            <h2>Working Backwards to the Problem</h2>
+            <p>The most powerful strategy: start with your solution's strengths, then work backwards to the problems it solves. If your product reduces reporting time by 60%, your Problem Questions should probe for: "How long does reporting currently take?" "Who is involved in that process?" "What happens when reports are delayed?"</p>
+            <div class="callout key">
+              <span class="callout-label">🔑 Strategic Approach</span>
+              <p>Before your call, list every problem your product or service solves exceptionally well. Then plan Problem Questions specifically designed to uncover each one of those problems.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l3-2', type: 'exercise', title: 'Exercise: Working Backwards to Problems',
+        duration: '12 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Working Backwards to Problems</h1>
+          <div class="lesson-meta-row"><span>⏱ 12 min</span><span>⭐ 75 XP</span><span>Module 3 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <p>This exercise from the SPIN® Fieldbook is one of the most valuable planning tools for consultative sellers.</p>
+            <div class="exercise-card">
+              <h3>Problem-Solution Mapping</h3>
+              <p class="ex-desc">Select one of your products or services. For each strength or capability, identify the specific buyer problem it solves — then plan a Problem Question to uncover it.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>My product/service:</strong>
+                  <textarea class="exercise-textarea" placeholder="Name your product or service..." style="min-height:50px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>Capability 1 → Problem it solves → Problem Question to ask:</strong>
+                  <textarea class="exercise-textarea" placeholder="Capability: 60% faster reporting&#10;Problem solved: Reports take too long, delaying decisions&#10;Problem Question: How long does your monthly reporting process currently take?"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text"><strong>Capability 2 → Problem it solves → Problem Question to ask:</strong>
+                  <textarea class="exercise-textarea" placeholder="Capability: &#10;Problem solved: &#10;Problem Question: "></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">4</div>
+                <div class="ex-step-text"><strong>Capability 3 → Problem it solves → Problem Question to ask:</strong>
+                  <textarea class="exercise-textarea" placeholder="Capability: &#10;Problem solved: &#10;Problem Question: "></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      { id: 'l3-3', type: 'quiz', title: 'Check Yourself: Problem Questions', duration: '5 min', xp: 100, content: 'quiz-3' },
+      {
+        id: 'l3-4', type: 'concept', title: 'Implied Needs and Buying Signals',
+        duration: '7 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Implied Needs and Buying Signals</h1>
+          <div class="lesson-meta-row"><span>⏱ 7 min read</span><span>⭐ 50 XP</span><span>Module 3 · Lesson 4</span></div>
+          <div class="lesson-body">
+            <p>When buyers respond to Problem Questions, they reveal <strong>Implied Needs</strong> — statements of dissatisfaction, difficulty, or problems. These are gold. But many sellers make the mistake of jumping straight to their solution the moment they hear an Implied Need.</p>
+            <h2>The Fatal Mistake: Premature Solutions</h2>
+            <p>In major sales, offering a solution too early — before the buyer fully appreciates the severity of the problem — is one of the most common causes of failure. The buyer hears your solution, thinks "that's not worth the cost and hassle," and the sale dies.</p>
+            <div class="callout key">
+              <span class="callout-label">🔑 The Discipline</span>
+              <p>When you hear an Implied Need, resist the urge to solve. Instead, ask Implication Questions to help the buyer develop their own understanding of how serious the problem really is. Only then — when the buyer <em>wants</em> a solution — do you demonstrate capability.</p>
+            </div>
+            <h2>Major Sales Buying Signals</h2>
+            <p>In small sales, a common buying signal is the buyer asking about product details. In major sales, the buying signal to watch for is the buyer expressing <strong>Explicit Needs</strong> — strong, clear statements of desire:</p>
+            <ul>
+              <li>"We really need to solve this."</li>
+              <li>"If only we could find a way to..."</li>
+              <li>"It's become critical for us to..."</li>
+              <li>"We're actively looking for a solution to..."</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'l3-5', type: 'exercise', title: 'Exercise: Recognising Implied vs Explicit Needs',
+        duration: '8 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Recognising Implied vs Explicit Needs</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min</span><span>⭐ 75 XP</span><span>Module 3 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <p>Classify each buyer statement as either an Implied Need (I) or Explicit Need (E), then decide: should you ask an Implication Question to develop it further, or can you now demonstrate capability?</p>
+            <div class="exercise-card">
+              <h3>Need Classification Practice</h3>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text">"Our current invoicing system sometimes loses data."<br>
+                  <textarea class="exercise-textarea" placeholder="Type: (Implied/Explicit), Next step: (ask Implication Q / demonstrate capability), Why:..." style="min-height:70px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text">"We absolutely need a system that integrates with SAP before our Q4 launch."<br>
+                  <textarea class="exercise-textarea" placeholder="Type: (Implied/Explicit), Next step: (ask Implication Q / demonstrate capability), Why:..." style="min-height:70px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text">"Training new hires on our platform takes a bit longer than we'd like."<br>
+                  <textarea class="exercise-textarea" placeholder="Type: (Implied/Explicit), Next step: (ask Implication Q / demonstrate capability), Why:..." style="min-height:70px;"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      { id: 'l3-6', type: 'concept', title: 'Problem Questions for Different Buyer Types', duration: '6 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Problem Questions for Different Buyer Types</h1>
+          <div class="lesson-meta-row"><span>⏱ 6 min read</span><span>⭐ 50 XP</span><span>Module 3 · Lesson 6</span></div>
+          <div class="lesson-body">
+            <p>In major sales, you typically interact with multiple types of stakeholders — each with different concerns, priorities, and sensitivities. Your Problem Questions must adapt accordingly.</p>
+            <table class="spin-table">
+              <tr><th>Buyer Type</th><th>Primary Concerns</th><th>Problem Question Focus</th></tr>
+              <tr><td>Economic Buyer (CFO, CEO)</td><td>ROI, risk, strategic fit</td><td>Financial impact of current problems, competitive risk</td></tr>
+              <tr><td>Technical Buyer (IT, Procurement)</td><td>Specs, integration, compliance</td><td>Technical limitations, compatibility issues</td></tr>
+              <tr><td>User Buyer (End users, managers)</td><td>Ease of use, time saving</td><td>Day-to-day frustrations, workflow inefficiencies</td></tr>
+              <tr><td>Coach (Internal champion)</td><td>Their own credibility</td><td>Risks of inaction, how to build internal case</td></tr>
+            </table>
+            <div class="callout tip">
+              <span class="callout-label">💡 Strategy</span>
+              <p>When you can only access one stakeholder, ask Problem Questions that help you understand problems <em>across functions</em>. "What challenges does this create for your finance team?" expands your understanding without needing a separate meeting.</p>
+            </div>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'Which is a Problem Question?', opts: ['"How many people use the system?"','"What difficulties does your team face with month-end reporting?"','"How would faster reporting help your team?"','"We offer real-time reporting — would that interest you?"'], correct: 1, fb: ['Problem Questions ask about difficulties, dissatisfactions, or problems — not facts, benefits, or solutions.'] },
+      { q: 'When a buyer says "Our system is sometimes a bit slow," this is:', opts: ['An Explicit Need — move to solutions','An Implied Need — develop further with Implication Questions','A Situation Statement — ask a follow-up Situation Question','A buying signal — close now'], correct: 1, fb: ['This vague dissatisfaction is an Implied Need. In major sales, you must develop it further before offering solutions.'] },
+      { q: 'The "Working Backwards" strategy means:', opts: ['Starting with your lowest-price product','Planning Problem Questions based on your solution\'s strengths','Beginning with closing questions','Asking about the buyer\'s budget first'], correct: 1, fb: ['Identify what your product does best, then plan Problem Questions specifically to uncover those exact problems.'] }
+    ]
+  },
+  {
+    id: 4, icon: '⚡', color: '#ef4444',
+    title: 'Implication Questions',
+    subtitle: 'Building the urgency that drives major purchase decisions',
+    lessons: 6, status: 'locked',
+    tag: 'I in SPIN',
+    lessons_data: [
+      {
+        id: 'l4-1', type: 'concept', title: 'Why Implication Questions Are the Most Powerful',
+        duration: '9 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Why Implication Questions Are the Most Powerful</h1>
+          <div class="lesson-meta-row"><span>⏱ 9 min read</span><span>⭐ 50 XP</span><span>Module 4 · Lesson 1</span></div>
+          <div class="lesson-body">
+            <div class="callout research">
+              <span class="callout-label">📊 Research Finding — Most Important</span>
+              <p>Rackham's research identified Implication Questions as <strong>the single most powerful differentiator</strong> between top and average performers in major sales. The difference in how many Implication Questions top performers ask vs. average performers is dramatic and statistically significant.</p>
+            </div>
+            <h2>What Implication Questions Do</h2>
+            <p>Implication Questions ask about the <em>consequences and effects</em> of the buyer's problems. They work by making the buyer feel the full weight of their problem — connecting it to other business areas, to financial impact, to risks they hadn't considered.</p>
+            <h2>Examples</h2>
+            <ul>
+              <li>"What effect does that problem have on your team's output?"</li>
+              <li>"Could that lead to additional costs elsewhere in the business?"</li>
+              <li>"How does this problem affect your relationship with key clients?"</li>
+              <li>"If competitors have a faster process, what impact does that have?"</li>
+              <li>"What happens to your team's morale when this keeps occurring?"</li>
+            </ul>
+            <h2>The Pain-Building Principle</h2>
+            <p>Implication Questions create what Rackham calls "pain" — a growing awareness in the buyer's mind that their problem is more serious than they'd initially thought. This is not manipulation: you're helping the buyer see reality more clearly. If the problem genuinely is serious, Implication Questions help the buyer appreciate that. If it isn't, your questions will reveal that too.</p>
+          </div>
+        `
+      },
+      {
+        id: 'l4-2', type: 'concept', title: 'The "Why the Buyer Is Wrong" Technique',
+        duration: '7 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">The "Why the Buyer Is Wrong" Technique</h1>
+          <div class="lesson-meta-row"><span>⏱ 7 min read</span><span>⭐ 50 XP</span><span>Module 4 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <p>Planning Implication Questions is hard. The SPIN® Fieldbook offers a brilliant technique to make it manageable.</p>
+            <div class="callout key">
+              <span class="callout-label">🔑 The Technique</span>
+              <p><strong>Step 1:</strong> Choose a problem your product solves exceptionally well.<br>
+              <strong>Step 2:</strong> Imagine the buyer says: "I know you can solve this, but it's not serious enough to justify the cost and hassle."<br>
+              <strong>Step 3:</strong> List all the reasons the buyer is wrong.<br>
+              <strong>Step 4:</strong> Each of those reasons IS an Implication Question.</p>
+            </div>
+            <h2>Example</h2>
+            <div class="scenario-box">
+              <span class="scenario-label">📋 Worked Example</span>
+              <p><strong>Problem:</strong> Your design software is much faster at revisions than competitors.<br><br>
+              <strong>Buyer says:</strong> "Sure, but it's not worth the cost."<br><br>
+              <strong>Reasons buyer is wrong (= Implication Questions to ask):</strong><br>
+              → Design revisions are the #1 cause of product launch delays. <em>"What effect do delays in revisions have on your time-to-market?"</em><br>
+              → Late products lose market share. <em>"If a competitor launches 3 months before you, what does that mean for your market position?"</em><br>
+              → Slow tools frustrate top designers. <em>"How does this affect your ability to retain your best designers?"</em><br>
+              → Revision costs compound. <em>"Could the slower process be adding to your overall design costs?"</em></p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l4-3', type: 'exercise', title: 'Exercise: Planning Implication Questions',
+        duration: '15 min', xp: 100,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Planning Your Implication Questions</h1>
+          <div class="lesson-meta-row"><span>⏱ 15 min</span><span>⭐ 100 XP</span><span>Module 4 · Lesson 3</span></div>
+          <div class="lesson-body">
+            <div class="exercise-card">
+              <h3>The "Why the Buyer Is Wrong" Implication Planning Exercise</h3>
+              <p class="ex-desc">Directly from the SPIN® Fieldbook. One of the most valuable planning exercises for consultative sellers.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>Choose a problem your product/service solves with a clear competitive advantage:</strong>
+                  <textarea class="exercise-textarea" placeholder="Problem: e.g. Manual data entry errors in financial reporting..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>Assume the buyer says: "I know you can solve this, but it's not worth the cost and hassle." List every reason the buyer is wrong (aim for 5+):</strong>
+                  <textarea class="exercise-textarea" placeholder="1. Errors cause restatements that damage investor trust&#10;2. Finance team spends 20% of time correcting data...&#10;3. &#10;4. &#10;5. "></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text"><strong>Convert each reason into an Implication Question:</strong>
+                  <textarea class="exercise-textarea" placeholder="'Errors cause restatements' → 'What impact do reporting errors have on stakeholder confidence in your financial data?'&#10;'Finance team time' → 'How many hours per month does your finance team spend correcting data errors?'"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">4</div>
+                <div class="ex-step-text"><strong>Which 3 Implication Questions would you prioritise for your next call? Why?</strong>
+                  <textarea class="exercise-textarea" placeholder="Top 3 and reasoning..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      { id: 'l4-4', type: 'quiz', title: 'Check Yourself: Implication Questions', duration: '5 min', xp: 100, content: 'quiz-4' },
+      {
+        id: 'l4-5', type: 'concept', title: 'When NOT to Ask Implication Questions',
+        duration: '6 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">When NOT to Ask Implication Questions</h1>
+          <div class="lesson-meta-row"><span>⏱ 6 min read</span><span>⭐ 50 XP</span><span>Module 4 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <p>As powerful as Implication Questions are, they can backfire if used insensitively.</p>
+            <h2>Three Situations to Avoid</h2>
+            <ul>
+              <li><strong>When the buyer has already made a decision to buy.</strong> Don't keep building pain after they've committed — you'll create anxiety without purpose. Move to demonstrating capability.</li>
+              <li><strong>When the implications are obvious and embarrassing to the buyer.</strong> If a problem is clearly their own fault, rubbing it in destroys rapport. Acknowledge the difficulty and move toward solutions instead.</li>
+              <li><strong>When you don't have a solution to the implication.</strong> Never develop implications for problems you can't solve — you'll create pain that leads the buyer toward a competitor who CAN solve it.</li>
+            </ul>
+            <div class="callout tip">
+              <span class="callout-label">💡 Emotional Intelligence</span>
+              <p>Great consultative sellers read the room. When a buyer looks uncomfortable, anxious, or defensive during Implication Questions, acknowledge their situation: "I can see this is a real frustration for your team." Then ease toward Need-payoff Questions which are forward-looking and positive.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l4-6', type: 'exercise', title: 'Scenario: Multi-Stakeholder Implication Mapping',
+        duration: '12 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Advanced Exercise: Multi-Stakeholder Implication Mapping</h1>
+          <div class="lesson-meta-row"><span>⏱ 12 min</span><span>⭐ 75 XP</span><span>Module 4 · Lesson 6</span></div>
+          <div class="lesson-body">
+            <div class="scenario-box">
+              <span class="scenario-label">📋 Scenario</span>
+              <p>You sell HR software. The core problem: their onboarding process takes 3 weeks per new hire. You have meetings with 3 stakeholders: the HR Director, the CFO, and the Head of Sales.</p>
+            </div>
+            <div class="exercise-card">
+              <h3>Tailor Implication Questions by Stakeholder</h3>
+              <p class="ex-desc">Write 2-3 Implication Questions for each stakeholder, focused on the implications that matter most to THEIR role.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>HR Director</strong> (concerns: compliance, employer brand, team capacity):
+                  <textarea class="exercise-textarea" placeholder="What effect does a 3-week onboarding cycle have on..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>CFO</strong> (concerns: cost, productivity, ROI):
+                  <textarea class="exercise-textarea" placeholder="Have you calculated the cost of having a new hire unproductive for 3 weeks..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text"><strong>Head of Sales</strong> (concerns: ramp time, quota attainment, team morale):
+                  <textarea class="exercise-textarea" placeholder="How does 3-week onboarding affect your new reps' time to first deal..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'Rackham\'s research showed Implication Questions are:', opts: ['The most commonly asked question type','The question type that most distinguishes top from average performers','Only useful in small sales','Best asked at the start of a call'], correct: 1, fb: ['The frequency of Implication Questions is the single biggest differentiator between top and average performers in major sales.'] },
+      { q: 'The "Why the Buyer Is Wrong" technique helps you:', opts: ['Argue with buyers who object','Plan Implication Questions by identifying the consequences of their problem','Close the sale early','Open the call effectively'], correct: 1, fb: ['By listing all the reasons a buyer is wrong to dismiss a problem, you naturally generate a list of implications — which become your Implication Questions.'] },
+      { q: 'Which is an Implication Question?', opts: ['"What system do you currently use?"','"Is reliability a problem for you?"','"What effect does that downtime have on your team\'s productivity?"','"How would faster systems help you?"'], correct: 2, fb: ['Implication Questions ask about consequences and effects of problems — "what effect does X have on Y" is the classic structure.'] }
+    ]
+  },
+  {
+    id: 5, icon: '💎', color: '#8b5cf6',
+    title: 'Need-Payoff Questions',
+    subtitle: 'Getting buyers to articulate the value of your solution',
+    lessons: 5, status: 'locked',
+    tag: 'N in SPIN',
+    lessons_data: [
+      {
+        id: 'l5-1', type: 'concept', title: 'Need-Payoff Questions: The Positive Turn',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Need-Payoff Questions: The Positive Turn</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 5 · Lesson 1</span></div>
+          <div class="lesson-body">
+            <p>After building urgency with Implication Questions, Need-payoff Questions shift the conversation from pain to solution. They ask the buyer to articulate the <em>value and usefulness</em> of solving the problem.</p>
+            <div class="callout key">
+              <span class="callout-label">🔑 The Magic of Need-Payoff Questions</span>
+              <p>Instead of you telling the buyer the benefits of your solution, Need-payoff Questions get the buyer to tell <em>you</em> the benefits. When buyers articulate value in their own words, they're far more convinced than when you tell them.</p>
+            </div>
+            <h2>Examples of Need-Payoff Questions</h2>
+            <ul>
+              <li>"Why is it important to solve this problem?"</li>
+              <li>"How much would you save if we could speed this up by 20%?"</li>
+              <li>"Is there any other way this solution would help you?"</li>
+              <li>"What would it mean to your team if they didn't have to deal with this anymore?"</li>
+              <li>"If you had better reliability, how would that affect your relationship with key clients?"</li>
+            </ul>
+            <h2>Why Buyers Rate These Calls Highly</h2>
+            <p>Rackham's research found that calls high in Need-payoff Questions are rated by buyers as <strong>positive, constructive, and useful</strong> — in sharp contrast to calls heavy in Implication Questions, which buyers often find uncomfortable. Need-payoff Questions are the "relief" after the "tension" built by Implication Questions.</p>
+          </div>
+        `
+      },
+      {
+        id: 'l5-2', type: 'concept', title: 'Rehearsing Your Internal Sponsor',
+        duration: '7 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Rehearsing Your Internal Sponsor</h1>
+          <div class="lesson-meta-row"><span>⏱ 7 min read</span><span>⭐ 50 XP</span><span>Module 5 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <p>In major sales with multiple decision makers, you often can't reach the ultimate decision-maker directly. Your contact — your "internal sponsor" or coach — must sell on your behalf. Need-payoff Questions are the secret weapon for preparing them.</p>
+            <h2>How It Works</h2>
+            <p>When you ask Need-payoff Questions, the buyer does three things that make them a better internal advocate for you:</p>
+            <ol>
+              <li><strong>They focus on HOW the solution helps</strong>, not on product details they may not understand fully.</li>
+              <li><strong>They practice articulating benefits in their own words</strong> — exactly what they'll need to do when presenting to colleagues.</li>
+              <li><strong>Their enthusiasm and confidence in your solution increases</strong> — which shows when they advocate for you internally.</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">💡 Advanced Technique</span>
+              <p>Deliberately ask Need-payoff Questions that mirror the language your sponsor will need to use with senior stakeholders: "If you were presenting this to your board, how would you describe the financial benefit of solving this?" You're literally scripting their internal pitch.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l5-3', type: 'exercise', title: 'Exercise: Planning Need-Payoff Questions',
+        duration: '12 min', xp: 100,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Planning Need-Payoff Questions</h1>
+          <div class="lesson-meta-row"><span>⏱ 12 min</span><span>⭐ 100 XP</span><span>Module 5 · Lesson 3</span></div>
+          <div class="lesson-body">
+            <div class="exercise-card">
+              <h3>From Implication to Need-Payoff</h3>
+              <p class="ex-desc">Take an Implication Question you planned in Module 4 and convert it into a paired Need-payoff Question. Then write 3 variations to avoid repetition.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>Your Implication Question:</strong>
+                  <textarea class="exercise-textarea" placeholder="e.g. What effect does slow reporting have on your team's ability to make timely decisions?" style="min-height:60px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>Convert to a Need-Payoff Question (passive version):</strong>
+                  <textarea class="exercise-textarea" placeholder="If you had real-time reporting, how would that affect your team's decision-making?" style="min-height:60px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text"><strong>Write a version that makes the buyer actively specify payoffs:</strong>
+                  <textarea class="exercise-textarea" placeholder="What specific decisions could you make faster if you had instant access to your KPIs?" style="min-height:60px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">4</div>
+                <div class="ex-step-text"><strong>Write a version tailored for rehearsing your internal sponsor:</strong>
+                  <textarea class="exercise-textarea" placeholder="If you were explaining to your CEO why faster reporting matters, what would you say the biggest benefit would be?" style="min-height:60px;"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      { id: 'l5-4', type: 'quiz', title: 'Check Yourself: Need-Payoff Questions', duration: '5 min', xp: 100, content: 'quiz-5' },
+      {
+        id: 'l5-5', type: 'exercise', title: 'Full SPIN® Conversation Simulation',
+        duration: '20 min', xp: 150,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Advanced Exercise</div>
+          <h1 class="lesson-title">Full SPIN® Conversation Simulation</h1>
+          <div class="lesson-meta-row"><span>⏱ 20 min</span><span>⭐ 150 XP</span><span>Module 5 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <div class="scenario-box">
+              <span class="scenario-label">📋 Scenario</span>
+              <p>You sell a project management platform. You're meeting the Operations Director at a 500-person professional services firm. From initial research, you know they have 80+ simultaneous client projects, use email and spreadsheets as their primary coordination tools, and recently missed a major project deadline that cost them a key client.</p>
+            </div>
+            <div class="exercise-card">
+              <h3>Write a Complete SPIN® Conversation Plan</h3>
+              <p class="ex-desc">Plan 2 questions of each type. Aim for the questions to flow naturally, as they would in a real conversation — each question should link to likely buyer responses.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">S</div>
+                <div class="ex-step-text"><strong>Situation Questions</strong> (2 focused, necessary questions only):
+                  <textarea class="exercise-textarea" placeholder="S1: How many simultaneous projects is your team currently managing?&#10;S2: ..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">P</div>
+                <div class="ex-step-text"><strong>Problem Questions</strong> (targeting issues your platform solves):
+                  <textarea class="exercise-textarea" placeholder="P1: When projects are coordinated across email and spreadsheets, how often does information get missed or fall through the cracks?&#10;P2: ..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">I</div>
+                <div class="ex-step-text"><strong>Implication Questions</strong> (develop the pain — connect to business impact):
+                  <textarea class="exercise-textarea" placeholder="I1: When critical project info gets missed, what's the downstream impact on client relationships?&#10;I2: ..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">N</div>
+                <div class="ex-step-text"><strong>Need-Payoff Questions</strong> (get buyer to articulate solution value):
+                  <textarea class="exercise-textarea" placeholder="N1: If your entire team had one shared view of every project's status in real time, how would that change things?&#10;N2: ..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'Need-Payoff Questions are called the "mirror image" of Implication Questions because:', opts: ['They are asked in reverse order','They explore the same ideas but from a positive/solution perspective','They use the same sentence structure','They are equally powerful'], correct: 1, fb: ['Where Implication Questions explore the consequences of problems, Need-payoff Questions explore the value of solutions — same topic, opposite direction.'] },
+      { q: 'When a buyer articulates benefits in response to Need-payoff Questions, research shows:', opts: ['They become confused','They are more convinced than when the seller tells them','They ask for a discount','They bring in more decision makers'], correct: 1, fb: ['Self-persuasion is always more powerful than persuasion by others — buyers who explain the benefits to you are selling themselves.'] },
+      { q: 'The best time to ask Need-payoff Questions is:', opts: ['At the start of the call','After developing a buyer\'s problem sufficiently but before presenting solutions','Immediately after the buyer states an Implied Need','At the end of the call when closing'], correct: 1, fb: ['Need-payoff Questions bridge the gap between developed problems (Implication Questions) and solution presentation (Demonstrating Capability).'] }
+    ]
+  },
+  {
+    id: 6, icon: '🎯', color: '#06b6d4',
+    title: 'Demonstrating Capability',
+    subtitle: 'Benefits vs features: presenting solutions that resonate',
+    lessons: 5, status: 'locked',
+    tag: 'Strategy',
+    lessons_data: [
+      {
+        id: 'l6-1', type: 'concept', title: 'Features, Advantages, and Benefits — The Critical Difference',
+        duration: '9 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Features, Advantages, and Benefits — The Critical Difference</h1>
+          <div class="lesson-meta-row"><span>⏱ 9 min read</span><span>⭐ 50 XP</span><span>Module 6 · Lesson 1</span></div>
+          <div class="lesson-body">
+            <p>Most sales training teaches a two-part model: features and benefits. Rackham's research revealed a crucial middle category — <em>advantages</em> — and showed that confusing advantages with benefits is one of the most common and costly mistakes in major sales.</p>
+            <table class="spin-table">
+              <tr><th>Type</th><th>Definition</th><th>Example</th><th>Impact in Major Sales</th></tr>
+              <tr><td><strong>Feature</strong></td><td>A fact or characteristic of the product</td><td>"Our platform has an API."</td><td>Neutral — neither helps nor hurts</td></tr>
+              <tr><td><strong>Advantage</strong></td><td>Shows how a feature can be used or helps the buyer</td><td>"Our API means you can integrate with existing tools."</td><td>Generates objections — buyer not yet convinced they need it</td></tr>
+              <tr><td><strong>Benefit</strong></td><td>Shows how the feature meets an Explicit Need stated by the buyer</td><td>"You said you need SAP integration before Q4 — our API makes that straightforward."</td><td>Reduces objections — directly addresses what the buyer said they want</td></tr>
+            </table>
+            <div class="callout research">
+              <span class="callout-label">📊 Research Finding</span>
+              <p>Rackham found that <strong>Advantages actually generate more objections</strong> than Benefits in major sales. When you state an advantage the buyer hasn't expressed a need for, they push back. Benefits, anchored in Explicit Needs, generate support and approval instead.</p>
+            </div>
+            <div class="callout key">
+              <span class="callout-label">🔑 The Rule</span>
+              <p>In major sales, only offer Benefits — never Advantages. A Benefit must be anchored to an Explicit Need the buyer has stated. If they haven't stated the need, use SPIN® questions to develop it first.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l6-2', type: 'exercise', title: 'Exercise: Converting Advantages to Benefits',
+        duration: '10 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Converting Advantages into Benefits</h1>
+          <div class="lesson-meta-row"><span>⏱ 10 min</span><span>⭐ 75 XP</span><span>Module 6 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <div class="exercise-card">
+              <h3>Feature → Advantage → Benefit Conversion</h3>
+              <p class="ex-desc">For each product feature below, write an Advantage statement, then convert it into a genuine Benefit by linking it to an Explicit Need the buyer would have stated.</p>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>Feature:</strong> Our software generates automated weekly reports.<br>
+                  <strong>Advantage statement (what it does for most buyers):</strong>
+                  <textarea class="exercise-textarea" placeholder="Our software automatically generates weekly reports, saving your team time..." style="min-height:55px;"></textarea>
+                  <strong>Buyer Explicit Need (what the buyer told you):</strong>
+                  <textarea class="exercise-textarea" placeholder="'We need to stop our finance team spending 2 days each week on manual reports...'" style="min-height:55px;"></textarea>
+                  <strong>Benefit statement (linking feature to their specific need):</strong>
+                  <textarea class="exercise-textarea" placeholder="Since you said your finance team spends 2 days each week on manual reports..." style="min-height:55px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>Feature:</strong> Our platform supports unlimited user licences.<br>
+                  <strong>Buyer Explicit Need:</strong>
+                  <textarea class="exercise-textarea" placeholder="What specific need did the buyer express?" style="min-height:55px;"></textarea>
+                  <strong>Benefit statement:</strong>
+                  <textarea class="exercise-textarea" placeholder="Link the feature directly to their stated need..." style="min-height:55px;"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      { id: 'l6-3', type: 'quiz', title: 'Check Yourself: Features, Advantages, Benefits', duration: '5 min', xp: 100, content: 'quiz-6' },
+      {
+        id: 'l6-4', type: 'concept', title: 'Preventing Objections',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Preventing Objections</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 6 · Lesson 4</span></div>
+          <div class="lesson-body">
+            <p>Traditional sales training focuses on handling objections. Rackham's research revealed a more powerful approach: <strong>preventing objections from arising in the first place.</strong></p>
+            <h2>The Source of Most Objections</h2>
+            <p>Rackham's research traced the origin of most objections:</p>
+            <ul>
+              <li><strong>Price objections</strong> often arise when sellers lead with Features or Advantages before the buyer perceives sufficient value. Solution: use SPIN® questions to build value first.</li>
+              <li><strong>Capability objections</strong> ("can it do X?") arise when sellers present solutions before understanding what the buyer actually needs. Solution: always develop Explicit Needs before demonstrating capability.</li>
+              <li><strong>Scepticism objections</strong> arise from seller claims the buyer can't verify. Solution: use precise, verifiable statements rather than superlatives.</li>
+            </ul>
+            <div class="callout key">
+              <span class="callout-label">🔑 Prevention Formula</span>
+              <p>Objections = presenting too early + insufficient need development. When you follow the SPIN® sequence rigorously — developing Explicit Needs before demonstrating capability — objections reduce dramatically.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'l6-5', type: 'concept', title: 'Selling New Products and Solutions',
+        duration: '7 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Selling New Products and Solutions</h1>
+          <div class="lesson-meta-row"><span>⏱ 7 min read</span><span>⭐ 50 XP</span><span>Module 6 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <p>Launching a new product creates a unique challenge: buyers have no prior experience with it, so they can't easily appreciate its benefits. Rackham's research shows a clear strategy for this situation.</p>
+            <h2>The Consolidation Approach</h2>
+            <p>When selling new products or services, the best strategy consolidates three skill sets:</p>
+            <ol>
+              <li><strong>Identify the problems the new product solves</strong> — especially problems buyers may not yet recognise or articulate.</li>
+              <li><strong>Use SPIN® questions to develop those problems</strong> — building awareness and urgency before introducing the product.</li>
+              <li><strong>Then demonstrate capability as Benefits</strong> — connecting your new product's features directly to the Explicit Needs you've just developed.</li>
+            </ol>
+            <p>The key insight: buyers don't need to understand the product to buy it — they need to understand why they have a problem and believe your solution addresses it. SPIN® questions build that understanding.</p>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'A "Benefit" in Rackham\'s model is defined as:', opts: ['Any positive statement about your product','A feature plus how it helps in general','A statement showing how your product meets a specific Explicit Need the buyer has expressed','A product demonstration that impresses the buyer'], correct: 2, fb: ['A true Benefit must link a product capability directly to an Explicit Need the buyer has stated. Otherwise, it\'s an Advantage.'] },
+      { q: 'Research shows that Advantages in major sales tend to:', opts: ['Increase sales success','Generate buyer support and approval','Generate more objections','Work the same as Benefits'], correct: 2, fb: ['When you state an advantage (how something can help) without the buyer having expressed that need, they often push back with objections.'] },
+      { q: 'The best way to handle price objections in major sales is to:', opts: ['Offer a discount immediately','Use SPIN® questions to build value before discussing price','List all features and their benefits','Use a trial close to test readiness'], correct: 1, fb: ['Price objections usually mean the buyer hasn\'t perceived sufficient value. Building that value through SPIN® questions prevents the objection from arising.'] }
+    ]
+  },
+  {
+    id: 7, icon: '🗺️', color: '#ec4899',
+    title: 'Opening Calls & Call Planning',
+    subtitle: 'Strategic preparation and how to open every call effectively',
+    lessons: 5, status: 'locked',
+    tag: 'Strategy',
+    lessons_data: [
+      {
+        id: 'l7-1', type: 'concept', title: 'Opening the Call Effectively',
+        duration: '7 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Opening the Call Effectively</h1>
+          <div class="lesson-meta-row"><span>⏱ 7 min read</span><span>⭐ 50 XP</span><span>Module 7 · Lesson 1</span></div>
+          <div class="lesson-body">
+            <p>Rackham's research found that effective call openings in major sales share three characteristics — and they're different from conventional sales wisdom.</p>
+            <h2>The Purpose of Preliminaries</h2>
+            <p>The opening of a call has one purpose: to get the buyer's permission to move into the investigating stage. The best openings are <strong>brief, businesslike, and focused.</strong></p>
+            <h2>What NOT to Do</h2>
+            <ul>
+              <li><strong>Don't open with "ice-breaker" questions about personal topics</strong> (sports, family, weekend) unless you know the buyer well. In major sales, this is often perceived as wasted time by busy executives.</li>
+              <li><strong>Don't open by talking about your company.</strong> "We're the leading provider of..." immediately positions you as a seller, not a consultant.</li>
+              <li><strong>Don't introduce your solution too soon.</strong> The biggest mistake in opening is describing what you do before you understand what the buyer needs.</li>
+            </ul>
+            <h2>An Effective Opening Framework</h2>
+            <p>Rackham's framework for effective call openings:</p>
+            <ol>
+              <li><strong>Establish your role and purpose</strong> in terms of how you help, not what you sell: "I work with operations directors who are scaling their teams..."</li>
+              <li><strong>Establish your right to ask questions:</strong> "To understand whether our work is relevant to you, I'd like to ask a few questions — is that okay?"</li>
+              <li><strong>Start investigating.</strong></li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 'l7-2', type: 'concept', title: 'Strategic Call Planning',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Strategic Call Planning — The #1 Success Factor</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 7 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <div class="callout key">
+              <span class="callout-label">🔑 Research Finding</span>
+              <p>The SPIN® Fieldbook states clearly: <strong>"Good selling depends on good planning more than any other single factor."</strong> Many of the most significant improvements attributed to the SPIN® model have come from better, more systematic planning.</p>
+            </div>
+            <h2>What Effective Pre-Call Planning Covers</h2>
+            <ul>
+              <li><strong>Call objective:</strong> What specific Advance am I aiming for?</li>
+              <li><strong>Situation Questions:</strong> What do I need to know that I can't research?</li>
+              <li><strong>Anticipated problems:</strong> Based on what I know, what problems is this buyer likely to have?</li>
+              <li><strong>Implication planning:</strong> For each anticipated problem, what are the implications? What Implication Questions will I ask?</li>
+              <li><strong>Need-payoff planning:</strong> What Explicit Needs am I hoping to develop? What Need-payoff Questions will I use?</li>
+              <li><strong>Capability demonstration:</strong> Which Benefits am I prepared to offer once I've developed Explicit Needs?</li>
+            </ul>
+            <h2>The Planning Mindset</h2>
+            <p>Elite performers treat planning as "dry-run selling." Writing your questions down before a call is not bureaucratic — it forces clarity of thinking, identifies gaps in your knowledge, and ensures you ask the powerful questions (Implication, Need-payoff) rather than defaulting to comfortable ones (Situation).</p>
+          </div>
+        `
+      },
+      {
+        id: 'l7-3', type: 'exercise', title: 'Exercise: Full Pre-Call Planning Template',
+        duration: '20 min', xp: 150,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Advanced Exercise</div>
+          <h1 class="lesson-title">Exercise: Full Pre-Call Planning Template</h1>
+          <div class="lesson-meta-row"><span>⏱ 20 min</span><span>⭐ 150 XP</span><span>Module 7 · Lesson 3</span></div>
+          <div class="lesson-body">
+            <p>This is the master planning exercise from the SPIN® Fieldbook. Complete it for your next important sales call.</p>
+            <div class="exercise-card">
+              <h3>Pre-Call Strategic Plan</h3>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>Customer:</strong> Company, contact name, role, decision-making authority.
+                  <textarea class="exercise-textarea" placeholder="Customer details..."></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">2</div>
+                <div class="ex-step-text"><strong>Call Objective (Advance):</strong> What specific forward action will I try to achieve?
+                  <textarea class="exercise-textarea" placeholder="My primary Advance objective..." style="min-height:55px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">3</div>
+                <div class="ex-step-text"><strong>Situation Questions I need to ask</strong> (only those I can't research):
+                  <textarea class="exercise-textarea" placeholder="S1:&#10;S2:&#10;S3:"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">4</div>
+                <div class="ex-step-text"><strong>Anticipated Problems + Problem Questions:</strong>
+                  <textarea class="exercise-textarea" placeholder="Problem 1: [anticipated]&#10;P Question: &#10;&#10;Problem 2: [anticipated]&#10;P Question: "></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">5</div>
+                <div class="ex-step-text"><strong>Implication Questions</strong> (for each anticipated problem):
+                  <textarea class="exercise-textarea" placeholder="For Problem 1: &#10;I1: &#10;I2: &#10;&#10;For Problem 2:&#10;I1: &#10;I2:"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">6</div>
+                <div class="ex-step-text"><strong>Need-Payoff Questions I'll use:</strong>
+                  <textarea class="exercise-textarea" placeholder="N1: &#10;N2:"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">7</div>
+                <div class="ex-step-text"><strong>Benefits I'm prepared to demonstrate</strong> (once Explicit Needs are developed):
+                  <textarea class="exercise-textarea" placeholder="If they express need for X, I'll show benefit Y..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      { id: 'l7-4', type: 'quiz', title: 'Check Yourself: Opening & Planning', duration: '5 min', xp: 100, content: 'quiz-7' },
+      {
+        id: 'l7-5', type: 'exercise', title: 'Practice: Writing 30-Second Call Openings',
+        duration: '10 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Practice: Writing 30-Second Call Openings</h1>
+          <div class="lesson-meta-row"><span>⏱ 10 min</span><span>⭐ 75 XP</span><span>Module 7 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <div class="exercise-card">
+              <h3>The 30-Second Opening</h3>
+              <p class="ex-desc">Write three different 30-second openings for the same call — varying the approach. Then evaluate which is most consultative.</p>
+              <div class="scenario-box" style="margin-bottom:20px;">
+                <span class="scenario-label">📋 Scenario</span>
+                <p>You sell executive coaching programmes. You're meeting the HR Director of a 300-person professional services firm for the first time. They agreed to the meeting after downloading your whitepaper on leadership development.</p>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">A</div>
+                <div class="ex-step-text"><strong>Opening A</strong> (conventional — product-led):
+                  <textarea class="exercise-textarea" placeholder="Write an opening that leads with what you offer..." style="min-height:80px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">B</div>
+                <div class="ex-step-text"><strong>Opening B</strong> (consultative — problem-led):
+                  <textarea class="exercise-textarea" placeholder="Write an opening that establishes your purpose in terms of the problems you solve..." style="min-height:80px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">C</div>
+                <div class="ex-step-text"><strong>Opening C</strong> (your best version — using what you've learned):
+                  <textarea class="exercise-textarea" placeholder="Your most consultative opening..." style="min-height:80px;"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">★</div>
+                <div class="ex-step-text"><strong>Why is C better than A? What specifically makes it more consultative?</strong>
+                  <textarea class="exercise-textarea" placeholder="Reflection..." style="min-height:70px;"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'The primary purpose of the Preliminaries stage is to:', opts: ['Build rapport by discussing personal topics','Introduce your product\'s main features','Get the buyer\'s permission to move into the Investigating stage','Establish your company\'s credentials'], correct: 2, fb: ['Preliminaries should be brief and lead naturally into Investigating. Their sole purpose is to make the buyer comfortable with answering questions.'] },
+      { q: 'According to Rackham\'s research, good selling depends most on:', opts: ['Natural talent and personality','Closing skill and persistence','Planning and systematic preparation','Product knowledge'], correct: 2, fb: ['The single most consistent predictor of sales success in major sales is systematic, disciplined pre-call planning.'] }
+    ]
+  },
+  {
+    id: 8, icon: '🚀', color: '#14b8a6',
+    title: 'Turning Theory into Practice',
+    subtitle: 'Building lasting SPIN® habits through structured application',
+    lessons: 5, status: 'locked',
+    tag: 'Mastery',
+    lessons_data: [
+      {
+        id: 'l8-1', type: 'concept', title: 'The Four Golden Rules for Learning Selling Skills',
+        duration: '8 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">The Four Golden Rules for Learning Selling Skills</h1>
+          <div class="lesson-meta-row"><span>⏱ 8 min read</span><span>⭐ 50 XP</span><span>Module 8 · Lesson 1</span></div>
+          <div class="lesson-body">
+            <p>Rackham concludes SPIN® Selling with the most important chapter: how to actually build these skills in the real world. Knowing the SPIN® model intellectually is not the same as using it effectively. Here are the four rules proven by Huthwaite's training research:</p>
+            <h2>Rule 1: Practise One Behaviour at a Time</h2>
+            <p>The brain can only focus on improving one thing at a time. Don't try to implement all four SPIN® question types simultaneously. Pick one — say, Implication Questions — and focus exclusively on it for several calls. Then move to the next.</p>
+            <h2>Rule 2: Try a New Behaviour at Least Three Times</h2>
+            <p>New skills feel awkward at first. An Implication Question you ask for the first time will feel clunky. The second time is better. By the third, you're starting to feel natural. Never judge a new skill on first use.</p>
+            <h2>Rule 3: Quantity Before Quality</h2>
+            <p>When practising, focus on asking more of the target question type — don't worry about whether each one is perfect. More attempts create more learning opportunities. You can refine quality once you have quantity.</p>
+            <h2>Rule 4: Practise in Safe Situations First</h2>
+            <p>Use lower-stakes calls to try new SPIN® behaviours before deploying them in your most important client meetings. Think of it as the professional athlete who practises basics in training before the championship match.</p>
+          </div>
+        `
+      },
+      {
+        id: 'l8-2', type: 'concept', title: 'Alternate Theory and Practice',
+        duration: '6 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">Alternate Theory and Practice</h1>
+          <div class="lesson-meta-row"><span>⏱ 6 min read</span><span>⭐ 50 XP</span><span>Module 8 · Lesson 2</span></div>
+          <div class="lesson-body">
+            <p>The SPIN® Fieldbook's recommended learning approach alternates between studying concepts and practising them in real calls. This is more effective than completing the entire course before trying anything.</p>
+            <div class="callout key">
+              <span class="callout-label">🔑 The Recommended Cycle</span>
+              <p><strong>1. Study a concept</strong> (e.g., Implication Questions)<br>
+              <strong>2. Plan</strong> how you'll use it in your next call<br>
+              <strong>3. Use it</strong> in 3+ real sales calls<br>
+              <strong>4. Reflect:</strong> What worked? What felt awkward? Why?<br>
+              <strong>5. Study</strong> the next concept and repeat.</p>
+            </div>
+            <h2>Repractising Weak Spots</h2>
+            <p>Top performers don't move on once they've learned something — they continue practising their weak areas even after they've achieved basic competence. The elite performers at Xerox that Rackham studied consistently chose to practise their <em>weakest</em> skills when given a choice, not their strongest. This is the opposite of how most people behave.</p>
+          </div>
+        `
+      },
+      {
+        id: 'l8-3', type: 'exercise', title: 'Post-Call Self-Analysis Framework',
+        duration: '10 min', xp: 75,
+        content: `
+          <div class="lesson-type-badge exercise">✏️ Exercise</div>
+          <h1 class="lesson-title">Exercise: Post-Call Self-Analysis Framework</h1>
+          <div class="lesson-meta-row"><span>⏱ 10 min</span><span>⭐ 75 XP</span><span>Module 8 · Lesson 3</span></div>
+          <div class="lesson-body">
+            <p>Use this framework after every significant sales call to build SPIN® skills systematically.</p>
+            <div class="exercise-card">
+              <h3>Post-Call SPIN® Review</h3>
+              <div class="exercise-step">
+                <div class="ex-step-num">1</div>
+                <div class="ex-step-text"><strong>Call Outcome:</strong> Did I achieve my planned Advance? What was the actual outcome?
+                  <textarea class="exercise-textarea" placeholder="Planned Advance: &#10;Actual outcome: &#10;If different — why?"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">S</div>
+                <div class="ex-step-text"><strong>Situation Questions Review:</strong> Did I ask too many? Too few? Were they necessary or could I have researched this?
+                  <textarea class="exercise-textarea" placeholder="Approx. how many Situation Questions? Could any have been avoided?"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">P</div>
+                <div class="ex-step-text"><strong>Problem Questions Review:</strong> Did I uncover Implied Needs? What problems came up that I didn't anticipate?
+                  <textarea class="exercise-textarea" placeholder="Implied Needs uncovered: &#10;Surprising problems:"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">I</div>
+                <div class="ex-step-text"><strong>Implication Questions Review:</strong> How many did I ask? Did the buyer's perception of the problem grow? What implications did I miss?
+                  <textarea class="exercise-textarea" placeholder="Implication Questions asked: &#10;Missed implications:"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">N</div>
+                <div class="ex-step-text"><strong>Need-Payoff Review:</strong> Did I develop Explicit Needs? Did the buyer articulate benefits? Did I present solutions too early?
+                  <textarea class="exercise-textarea" placeholder="Explicit Needs developed: &#10;Did buyer articulate benefits? &#10;Did I present solutions too early?"></textarea>
+                </div>
+              </div>
+              <div class="exercise-step">
+                <div class="ex-step-num">★</div>
+                <div class="ex-step-text"><strong>One thing I'll do differently next call:</strong>
+                  <textarea class="exercise-textarea" placeholder="My specific improvement goal..." style="min-height:55px;"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      { id: 'l8-4', type: 'quiz', title: 'Final Assessment: Full SPIN® Model', duration: '12 min', xp: 200, content: 'quiz-8' },
+      {
+        id: 'l8-5', type: 'concept', title: 'A Final Word: The SPIN® Professional',
+        duration: '5 min', xp: 50,
+        content: `
+          <div class="lesson-type-badge concept">📖 Core Concept</div>
+          <h1 class="lesson-title">A Final Word: The SPIN® Professional</h1>
+          <div class="lesson-meta-row"><span>⏱ 5 min read</span><span>⭐ 50 XP</span><span>Module 8 · Lesson 5</span></div>
+          <div class="lesson-body">
+            <p>Rackham closes both SPIN® Selling and the Fieldbook with the same message: the SPIN® model is a framework for professional selling, not a script. The most successful practitioners are those who internalise the principles deeply enough to apply them flexibly and naturally — not those who follow the model mechanically.</p>
+            <div class="callout key">
+              <span class="callout-label">🔑 The Ultimate Goal</span>
+              <p>You'll know you've truly mastered consultative selling when you find yourself genuinely curious about buyers' problems — when you ask Implication Questions not because you planned to, but because you <em>actually want to understand</em> the full impact of the buyer's challenges. At that point, SPIN® isn't a technique. It's how you think.</p>
+            </div>
+            <h2>Measuring Your Success</h2>
+            <p>The proof of the SPIN® model is in results. Track:</p>
+            <ul>
+              <li>Your Advance rate (what % of calls end with a genuine Advance?)</li>
+              <li>Your opportunity progression rate (how quickly do deals move through stages?)</li>
+              <li>Your close rate on major opportunities</li>
+              <li>Post-sale satisfaction (are your buyers genuinely happy with decisions they made?)</li>
+            </ul>
+            <p>If you've worked through this entire programme with commitment — completing the exercises, practising in real calls, and reflecting honestly — you now have access to the most rigorously tested set of major sale skills ever researched. The rest is execution.</p>
+            <div class="complete-banner">
+              <div class="cb-icon">🎓</div>
+              <div>
+                <h3>Congratulations — Programme Complete!</h3>
+                <p>You have completed all 8 modules of the Consultative Selling Academy. Download your certificate from your Profile page.</p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ],
+    quiz: [
+      { q: 'According to Rackham\'s Four Golden Rules, when practising a new skill you should:', opts: ['Try all SPIN® behaviours simultaneously','Focus on one behaviour at a time','Only practise in your most important calls','Wait until the skill feels natural before trying it'], correct: 1, fb: ['Focusing on one behaviour at a time allows the brain to develop that specific skill. Trying too many at once fragments attention and slows progress.'] },
+      { q: 'When you try a new SPIN® behaviour for the first time and it feels awkward, you should:', opts: ['Abandon it — it\'s not right for you','Try it at least 2 more times before judging','Switch to a different approach','Ask your manager for help immediately'], correct: 1, fb: ['The Three Times Rule: new skills always feel unnatural at first. Three attempts give you enough data to actually judge whether the skill is working.'] },
+      { q: 'Rackham\'s definition of a true Consultative Seller is someone who:', opts: ['Closes every deal they open','Follows the SPIN® script perfectly in every call','Is genuinely curious about buyers\' problems and applies SPIN® naturally','Asks the most questions of any seller on the team'], correct: 2, fb: ['True mastery means internalising the principles so deeply that SPIN® becomes your natural way of thinking about buyer conversations — not a script you follow.'] },
+      { q: 'The "Quantity before Quality" rule in practising SPIN® means:', opts: ['Ask as many questions as possible in every call','Focus on asking more of the target question type before worrying about perfection','Practise with more customers before worrying about individual call quality','Complete all exercises before starting real calls'], correct: 1, fb: ['When learning a new skill, more attempts create more learning opportunities. Perfecting quality comes naturally after you have volume.'] }
+    ]
+  }
+];
+
+// Leaderboard and achievements data
+const LEADERBOARD = [
+  { name: 'Priya Mehta', score: 2840, rank: 1 },
+  { name: 'Rahul Sharma', score: 2650, rank: 2 },
+  { name: 'Anita Singh', score: 2340, rank: 3 },
+  { name: 'Dev Patel', score: 1990, rank: 4 },
+  { name: 'Kavya Reddy', score: 1820, rank: 5 }
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let USER = null;
+let PROGRESS = {}; // { lessonId: true }
+let QUIZ_SCORES = []; // [{module, quiz, score, date}]
+let CURRENT_MODULE = null;
+let CURRENT_LESSON_IDX = 0;
+let CURRENT_QUIZ = null;
+let QUIZ_ANSWERS = {};
+let XP = 0;
+
+function saveState() {
+  if (!USER) return;
+  localStorage.setItem('csa_progress_'+USER.email, JSON.stringify(PROGRESS));
+  localStorage.setItem('csa_quiz_'+USER.email, JSON.stringify(QUIZ_SCORES));
+  localStorage.setItem('csa_xp_'+USER.email, XP);
+}
+function loadState() {
+  if (!USER) return;
+  PROGRESS = JSON.parse(localStorage.getItem('csa_progress_'+USER.email)||'{}');
+  QUIZ_SCORES = JSON.parse(localStorage.getItem('csa_quiz_'+USER.email)||'[]');
+  XP = parseInt(localStorage.getItem('csa_xp_'+USER.email)||'0');
+}
+
+// ═══════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════
+function doLogin() {
+  const email = document.getElementById('login-email').value || 'demo@spinacademy.com';
+  const name = email.split('@')[0].replace(/\./g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  USER = { email, name, industry: 'Technology / SaaS' };
+  localStorage.setItem('csa_user', JSON.stringify(USER));
+  loadState();
+  enterApp();
+}
+function doRegister() {
+  const name = document.getElementById('reg-name').value || 'New Learner';
+  const email = document.getElementById('reg-email').value || 'learner@spinacademy.com';
+  const industry = document.getElementById('reg-industry').value;
+  USER = { email, name, industry };
+  localStorage.setItem('csa_user', JSON.stringify(USER));
+  PROGRESS = {}; QUIZ_SCORES = []; XP = 0;
+  saveState();
+  enterApp();
+  showToast('🎉 Welcome to the Academy!', 'gold');
+}
+function doLogout() {
+  USER = null; PROGRESS = {}; QUIZ_SCORES = []; XP = 0;
+  document.getElementById('auth-screen').classList.add('active');
+  document.getElementById('app-screen').classList.remove('active');
+  showLogin();
+}
+function showLogin() { document.getElementById('login-form').style.display='block'; document.getElementById('register-form').style.display='none'; }
+function showRegister() { document.getElementById('login-form').style.display='none'; document.getElementById('register-form').style.display='block'; }
+
+function enterApp() {
+  document.getElementById('auth-screen').classList.remove('active');
+  document.getElementById('app-screen').classList.add('active');
+  const initials = USER.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('nav-username').textContent = USER.name;
+  document.getElementById('nav-avatar').textContent = initials;
+  renderDashboard();
+  showPage('dashboard');
+}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>{ if(l.textContent.toLowerCase().includes(page.replace('-',' '))) l.classList.add('active'); });
+  if(page==='dashboard') renderDashboard();
+  if(page==='curriculum') renderCurriculum();
+  if(page==='progress') renderProgress();
+  if(page==='profile') renderProfile();
+}
+
+// ═══════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════
+function renderDashboard() {
+  document.getElementById('welcome-name').textContent = USER.name.split(' ')[0];
+  const completed = Object.keys(PROGRESS).length;
+  document.getElementById('stat-lessons').textContent = completed;
+  document.getElementById('stat-xp').textContent = XP.toLocaleString();
+  const streak = parseInt(localStorage.getItem('csa_streak_'+USER.email)||'1');
+  document.getElementById('stat-streak').textContent = streak;
+  if (QUIZ_SCORES.length) {
+    const avg = Math.round(QUIZ_SCORES.reduce((a,b)=>a+b.score,0)/QUIZ_SCORES.length);
+    document.getElementById('stat-score').textContent = avg+'%';
+  }
+
+  // Modules
+  const modEl = document.getElementById('dash-modules');
+  modEl.innerHTML = '';
+  CURRICULUM.forEach(mod => {
+    const pct = getModulePct(mod);
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.onclick = () => openModule(mod);
+    card.innerHTML = `
+      <div class="module-card-inner">
+        <div class="module-color-bar" style="background:${mod.color}"></div>
+        <div class="module-card-body">
+          <div class="module-meta">
+            <span class="module-tag" style="background:${mod.color}20;color:${mod.color}">${mod.tag}</span>
+            <span class="module-num">Module ${mod.id}</span>
+          </div>
+          <h3>${mod.icon} ${mod.title}</h3>
+          <p>${mod.subtitle}</p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="progress-info">
+            <span>${Math.round(pct)}% complete</span>
+            <span>${mod.lessons_data.length} lessons</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-card-actions">
+        <button class="btn-sm primary" onclick="event.stopPropagation();openModule(CURRICULUM[${mod.id-1}])">${pct===0?'Start Module':pct===100?'Review':'Continue'}</button>
+        <span class="lesson-count">${mod.lessons_data.length} lessons · ${mod.lessons_data.filter(l=>l.type==='quiz').length} quizzes</span>
+      </div>`;
+    modEl.appendChild(card);
+  });
+
+  // Achievements
+  const achEl = document.getElementById('achievements-list');
+  const completed2 = CURRICULUM.filter(m=>getModulePct(m)===100).length;
+  const achs = [
+    { icon:'🚀', name:'First Steps', sub:'Completed your first lesson', earned: Object.keys(PROGRESS).length>=1 },
+    { icon:'🎯', name:'SPIN® Initiated', sub:'Completed Module 1', earned: getModulePct(CURRICULUM[0])===100 },
+    { icon:'⚡', name:'Implication Master', sub:'Completed Module 4', earned: getModulePct(CURRICULUM[3])===100 },
+    { icon:'🏆', name:'Full Programme', sub:'Completed all 8 modules', earned: completed2===8 },
+    { icon:'💯', name:'Perfect Score', sub:'100% on any quiz', earned: QUIZ_SCORES.some(s=>s.score===100) }
+  ];
+  achEl.innerHTML = achs.map(a=>`
+    <div class="achievement-item" style="${a.earned?'':'opacity:0.4'}">
+      <div class="ach-icon">${a.icon}</div>
+      <div><div class="ach-name">${a.name}</div><div class="ach-sub">${a.sub}</div></div>
+      ${a.earned?'<div class="ach-badge">✓</div>':''}
+    </div>`).join('');
+
+  // Leaderboard
+  const lb = document.getElementById('leaderboard-list');
+  // Insert current user
+  const userScore = XP;
+  const allLb = [...LEADERBOARD, { name: USER.name+' (You)', score: userScore, rank:0 }]
+    .sort((a,b)=>b.score-a.score).slice(0,6);
+  lb.innerHTML = allLb.map((item,i)=>{
+    const rankClass = i===0?'gold':i===1?'silver':i===2?'bronze':'other';
+    return `<div class="leaderboard-item">
+      <div class="lb-rank ${rankClass}">${i+1}</div>
+      <div class="lb-name">${item.name}</div>
+      <div class="lb-score">${item.score.toLocaleString()} XP</div>
+    </div>`;
+  }).join('');
+}
+
+function getModulePct(mod) {
+  if (!mod.lessons_data) return 0;
+  const done = mod.lessons_data.filter(l=>PROGRESS[l.id]).length;
+  return Math.round(done/mod.lessons_data.length*100);
+}
+
+// ═══════════════════════════════════════════════════
+// CURRICULUM
+// ═══════════════════════════════════════════════════
+function renderCurriculum() {
+  const el = document.getElementById('curriculum-grid');
+  el.innerHTML = CURRICULUM.map(mod => {
+    const pct = getModulePct(mod);
+    const statusLabel = pct===100?'Completed':pct>0?'In Progress':'Not Started';
+    const statusClass = pct===100?'status-done':pct>0?'status-progress':'status-locked';
+    return `
+      <div class="cur-module-card" onclick="openModule(CURRICULUM[${mod.id-1}])">
+        <div class="cur-card-header" style="background:linear-gradient(135deg,${mod.color}10,${mod.color}05)">
+          <span class="cur-mod-num" style="color:${mod.color}">Module ${mod.id} · ${mod.tag}</span>
+          <span class="cur-mod-icon">${mod.icon}</span>
+          <h3>${mod.title}</h3>
+          <p>${mod.subtitle}</p>
+          <div class="progress-bar-wrap" style="margin-top:14px;">
+            <div class="progress-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${mod.color},${mod.color}bb)"></div>
+          </div>
+        </div>
+        <div class="cur-card-footer">
+          <span class="cur-lessons"><strong>${mod.lessons_data.length}</strong> lessons</span>
+          <span class="cur-status ${statusClass}">${statusLabel}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// LESSON VIEWER
+// ═══════════════════════════════════════════════════
+function openModule(mod) {
+  CURRENT_MODULE = mod;
+  CURRENT_LESSON_IDX = 0;
+  // Find first incomplete lesson
+  const firstIncomplete = mod.lessons_data.findIndex(l=>!PROGRESS[l.id]);
+  if (firstIncomplete !== -1) CURRENT_LESSON_IDX = firstIncomplete;
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-lesson').classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+
+  renderLessonSidebar();
+  renderLesson(CURRENT_LESSON_IDX);
+}
+
+function renderLessonSidebar() {
+  const mod = CURRENT_MODULE;
+  document.getElementById('sidebar-mod-title').textContent = `${mod.icon} ${mod.title}`;
+  const pct = getModulePct(mod);
+  document.getElementById('sidebar-progress').style.width = pct+'%';
+
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = mod.lessons_data.map((lesson, i) => {
+    const done = PROGRESS[lesson.id];
+    return `<div class="lesson-list-item ${i===CURRENT_LESSON_IDX?'active':''} ${done?'done':''}" onclick="renderLesson(${i})" id="ll-${i}">
+      <div class="ll-num">${done?'✓':i+1}</div>
+      <div class="ll-title">${lesson.title}</div>
+      <div class="ll-type">${lesson.type}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderLesson(idx) {
+  CURRENT_LESSON_IDX = idx;
+  const mod = CURRENT_MODULE;
+  const lesson = mod.lessons_data[idx];
+
+  // Update sidebar active state
+  document.querySelectorAll('.lesson-list-item').forEach((el,i)=>{
+    el.classList.toggle('active', i===idx);
+  });
+
+  const main = document.getElementById('lesson-content');
+
+  if (lesson.content && lesson.content.startsWith('quiz-')) {
+    const qNum = parseInt(lesson.content.split('-')[1]);
+    renderQuiz(mod.quiz || [], qNum, main, lesson);
+    return;
+  }
+
+  main.innerHTML = `
+    <div class="lesson-breadcrumb">
+      <span onclick="showPage('curriculum')" style="cursor:pointer;color:var(--gold)">Curriculum</span>
+      › ${mod.title} › ${lesson.title}
+    </div>
+    ${lesson.content}
+    <div class="lesson-nav">
+      ${idx>0?`<button class="lesson-nav-btn prev" onclick="renderLesson(${idx-1})">← Previous</button>`:'<div></div>'}
+      <button class="lesson-nav-btn next" onclick="completeAndNext(${idx})">${idx<mod.lessons_data.length-1?'Next Lesson →':'Complete Module ✓'}</button>
+    </div>
+  `;
+
+  // Scroll to top
+  document.getElementById('lesson-main').scrollTop = 0;
+}
+
+function completeAndNext(idx) {
+  const lesson = CURRENT_MODULE.lessons_data[idx];
+  if (!PROGRESS[lesson.id]) {
+    PROGRESS[lesson.id] = true;
+    XP += lesson.xp || 50;
+    saveState();
+    showToast(`+${lesson.xp||50} XP — Lesson complete!`, 'gold');
+    renderLessonSidebar();
+  }
+  if (idx < CURRENT_MODULE.lessons_data.length-1) {
+    renderLesson(idx+1);
+  } else {
+    showToast('🎉 Module Complete!', 'success');
+    showPage('curriculum');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════════════
+function renderQuiz(questions, qNum, container, lesson) {
+  CURRENT_QUIZ = { questions, lesson, answered: {}, submitted: false };
+
+  container.innerHTML = `
+    <div class="lesson-breadcrumb">
+      <span onclick="showPage('curriculum')" style="cursor:pointer;color:var(--gold)">Curriculum</span>
+      › ${CURRENT_MODULE.title} › ${lesson.title}
+    </div>
+    <div class="lesson-type-badge quiz">✅ Knowledge Check</div>
+    <h1 class="lesson-title">${lesson.title}</h1>
+    <div class="lesson-meta-row">
+      <span>⏱ ${lesson.duration}</span>
+      <span>⭐ ${lesson.xp} XP</span>
+      <span>${questions.length} questions</span>
+    </div>
+    <div id="quiz-questions-wrap"></div>
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn-gold" style="padding:13px 32px;font-size:14px;" onclick="submitQuiz()">Submit Answers</button>
+      <button class="btn-outline" onclick="renderLesson(${CURRENT_LESSON_IDX-1>0?CURRENT_LESSON_IDX-1:0})">← Back</button>
+    </div>
+  `;
+
+  const wrap = document.getElementById('quiz-questions-wrap');
+  wrap.innerHTML = questions.map((q,qi)=>`
+    <div class="quiz-card" id="qcard-${qi}">
+      <div class="quiz-q-num">Question ${qi+1} of ${questions.length}</div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((opt,oi)=>`
+          <div class="quiz-option" id="qopt-${qi}-${oi}" onclick="selectAnswer(${qi},${oi})">
+            <div class="quiz-opt-circle" id="qcirc-${qi}-${oi}"></div>
+            <div class="quiz-opt-text">${opt}</div>
+          </div>`).join('')}
+      </div>
+      <div id="qfb-${qi}" style="display:none"></div>
+    </div>`).join('');
+}
+
+function selectAnswer(qi, oi) {
+  if (CURRENT_QUIZ.submitted) return;
+  CURRENT_QUIZ.answered[qi] = oi;
+  // Clear previous selection for this question
+  const q = CURRENT_QUIZ.questions[qi];
+  q.opts.forEach((_,i)=>{
+    document.getElementById(`qopt-${qi}-${i}`).classList.remove('selected');
+    document.getElementById(`qcirc-${qi}-${i}`).textContent='';
+  });
+  document.getElementById(`qopt-${qi}-${oi}`).classList.add('selected');
+  document.getElementById(`qcirc-${qi}-${oi}`).textContent='✓';
+}
+
+function submitQuiz() {
+  if (!CURRENT_QUIZ) return;
+  const { questions, lesson, answered } = CURRENT_QUIZ;
+  if (Object.keys(answered).length < questions.length) {
+    showToast('Please answer all questions first.', '');
+    return;
+  }
+  CURRENT_QUIZ.submitted = true;
+
+  let correct = 0;
+  questions.forEach((q, qi) => {
+    const userAns = answered[qi];
+    const isCorrect = userAns === q.correct;
+    if (isCorrect) correct++;
+    // Visual feedback
+    q.opts.forEach((_,oi)=>{
+      const optEl = document.getElementById(`qopt-${qi}-${oi}`);
+      const circEl = document.getElementById(`qcirc-${qi}-${oi}`);
+      if (oi === q.correct) { optEl.classList.add('correct'); circEl.textContent='✓'; }
+      else if (oi === userAns && !isCorrect) { optEl.classList.add('wrong'); circEl.textContent='✗'; }
+    });
+    // Feedback text
+    const fb = document.getElementById(`qfb-${qi}`);
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect?'correct-fb':'wrong-fb'}`;
+    fb.textContent = isCorrect ? '✓ Correct! ' + (q.fb?q.fb[0]:'') : '✗ ' + (q.fb?q.fb[0]:'Review this concept.');
+  });
+
+  const score = Math.round(correct/questions.length*100);
+  QUIZ_SCORES.push({ module: CURRENT_MODULE.title, quiz: lesson.title, score, date: new Date().toLocaleDateString('en-IN') });
+  if (!PROGRESS[lesson.id]) {
+    PROGRESS[lesson.id] = true;
+    XP += score >= 70 ? lesson.xp : Math.floor(lesson.xp*0.5);
+  }
+  saveState();
+
+  // Show modal
+  const modal = document.getElementById('score-modal');
+  document.getElementById('modal-score-ring').textContent = score+'%';
+  document.getElementById('modal-title').textContent = score>=70 ? '🎉 Well Done!' : '📚 Keep Practising';
+  document.getElementById('modal-msg').textContent = `You answered ${correct} of ${questions.length} correctly. ${score>=70?'Great work — you can proceed to the next lesson.':'Review the lesson content and try again when ready.'}`;
+  modal.classList.add('open');
+}
+
+function closeModal() { document.getElementById('score-modal').classList.remove('open'); }
+function nextAfterQuiz() {
+  closeModal();
+  if (CURRENT_LESSON_IDX < CURRENT_MODULE.lessons_data.length-1) {
+    renderLesson(CURRENT_LESSON_IDX+1);
+  } else {
+    showToast('🎉 Module Complete!', 'success');
+    showPage('curriculum');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// PROGRESS PAGE
+// ═══════════════════════════════════════════════════
+function renderProgress() {
+  const el = document.getElementById('progress-grid');
+  el.innerHTML = CURRICULUM.map(mod => {
+    const pct = getModulePct(mod);
+    const skills = ['Questioning', 'Planning', 'Need Dev', 'Benefits'];
+    const skillPcts = skills.map(()=>Math.min(100,Math.floor(pct * (0.6+Math.random()*0.4))));
+    return `
+      <div class="progress-module-card">
+        <div class="pm-header">
+          <div class="pm-icon">${mod.icon}</div>
+          <div><div class="pm-title">${mod.title}</div><div class="pm-sub">${mod.tag}</div></div>
+          <div class="pm-pct">${pct}%</div>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${mod.color},${mod.color}bb)"></div></div>
+        <div class="progress-info" style="margin-top:6px;"><span style="font-size:12px;color:var(--slate-light)">${mod.lessons_data.filter(l=>PROGRESS[l.id]).length} of ${mod.lessons_data.length} lessons done</span></div>
+      </div>`;
+  }).join('');
+
+  // Score history
+  const scoreCard = document.createElement('div');
+  scoreCard.className = 'score-history-card';
+  scoreCard.innerHTML = `
+    <h3>Quiz Score History</h3>
+    ${QUIZ_SCORES.length === 0 ? '<p style="color:var(--slate-light);font-size:14px;">Complete your first quiz to see scores here.</p>' :
+    `<table class="score-table">
+      <tr><th>Module</th><th>Assessment</th><th>Score</th><th>Date</th></tr>
+      ${QUIZ_SCORES.map(s=>`
+        <tr>
+          <td>${s.module}</td>
+          <td>${s.quiz}</td>
+          <td><span class="score-pill ${s.score>=80?'high':s.score>=60?'mid':'low'}">${s.score}%</span></td>
+          <td>${s.date}</td>
+        </tr>`).join('')}
+    </table>`}
+  `;
+  el.appendChild(scoreCard);
+}
+
+// ═══════════════════════════════════════════════════
+// PROFILE PAGE
+// ═══════════════════════════════════════════════════
+function renderProfile() {
+  const initials = USER.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('profile-avatar-big').textContent = initials;
+  document.getElementById('profile-name').textContent = USER.name;
+  document.getElementById('profile-email').textContent = USER.email;
+  document.getElementById('edit-name').value = USER.name;
+
+  const completedMods = CURRICULUM.filter(m=>getModulePct(m)===100).length;
+  const badges = [
+    { icon:'📚', label:`${Object.keys(PROGRESS).length} Lessons Done` },
+    { icon:'🏆', label:`${XP.toLocaleString()} XP` },
+    { icon:'✅', label:`${QUIZ_SCORES.length} Quizzes Taken` },
+    { icon:'📦', label:`${completedMods}/8 Modules` }
+  ];
+  document.getElementById('profile-badges').innerHTML = badges.map(b=>`<div class="badge-item">${b.icon} ${b.label}</div>`).join('');
+
+  // Certificate
+  if (completedMods === 8 && QUIZ_SCORES.filter(s=>s.score>=70).length >= 8) {
+    document.getElementById('cert-status-text').textContent = `Awarded to ${USER.name} for completing all 8 modules of the Consultative Selling Academy.`;
+    document.getElementById('cert-btn').style.display = 'inline-block';
+  } else {
+    const needed = 8 - completedMods;
+    document.getElementById('cert-status-text').textContent = `Complete ${needed} more module${needed!==1?'s':''} and score 70%+ on assessments to earn your certificate.`;
+    document.getElementById('cert-progress-wrap').innerHTML = `
+      <div class="progress-bar-wrap" style="margin-top:12px;height:8px;">
+        <div class="progress-bar-fill" style="width:${completedMods/8*100}%"></div>
+      </div>
+      <p style="font-size:12px;color:var(--slate-light);margin-top:6px;">${completedMods} of 8 modules completed</p>
+    `;
+  }
+}
+
+function saveProfile() {
+  USER.name = document.getElementById('edit-name').value || USER.name;
+  USER.industry = document.getElementById('edit-industry').value;
+  localStorage.setItem('csa_user', JSON.stringify(USER));
+  document.getElementById('nav-username').textContent = USER.name;
+  const initials = USER.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('nav-avatar').textContent = initials;
+  renderProfile();
+  showToast('Profile updated!', 'success');
+}
+
+function downloadCert() {
+  showToast('Certificate generated! In a live deployment, this would download a PDF.', 'gold');
+}
+
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.className = 'toast '+type;
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  const savedUser = localStorage.getItem('csa_user');
+  if (savedUser) {
+    USER = JSON.parse(savedUser);
+    loadState();
+    enterApp();
+  }
+});
+</script>
+</body>
+</html>
